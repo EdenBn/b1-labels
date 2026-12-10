@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדבקות B1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F4F2EE;--card:#FFFFFF;--ink:#1A1A1A;--muted:#6B6860;--line:#DDD8CF;--accent:#1F6F5C;--accent-ink:#FFFFFF;--warn:#B3261E}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:15px}
+  header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px}
+  header h1{font-size:17px;margin:0;font-weight:900;flex:1}
+  .dot{width:10px;height:10px;border-radius:5px;background:#777;display:inline-block}
+  .dot.on{background:#4CD08A}
+  button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;padding:0 12px;cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  button.dark{background:#333;border-color:#333;color:#fff}
+  button.sel{outline:3px solid var(--accent);outline-offset:-3px;font-weight:700}
+  button:disabled{opacity:.45}
+  main{max-width:560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .card h2{font-size:13px;margin:0;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .grow{flex:1}
+  #preview{width:100%;max-width:480px;aspect-ratio:48/30;align-self:center;border-radius:10px;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.08);background:#fff;touch-action:manipulation;image-rendering:pixelated}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .chips button{white-space:nowrap;min-height:36px}
+  label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  input[type=text],textarea,select{font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+  textarea{resize:vertical;min-height:44px}
+  .icons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .icons button{padding:0;min-height:42px;display:flex;align-items:center;justify-content:center}
+  .icons canvas{width:24px;height:24px}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:12px}
+  .lay{display:flex;width:36px;height:22px;border:2px solid currentColor;border-radius:3px}
+  .lay i{flex:1;border-inline-start:1.5px dashed currentColor}.lay i:first-child{border:0}
+  .lay.rows{flex-direction:column}.lay.rows i{border-inline-start:0;border-top:1.5px dashed currentColor}.lay.rows i:first-child{border:0}
+  .tog{display:flex;align-items:center;gap:8px;font-size:14px}
+  .tog input{width:20px;height:20px;accent-color:var(--accent)}
+  #status{font-size:12px;color:#ddd}
+  .printbar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:12px;display:flex;justify-content:center}
+  .printbar button{width:100%;max-width:536px;min-height:52px;font-size:17px}
+  .saved{display:flex;flex-direction:column;gap:6px}
+  .saved .row button.grow{text-align:start}
+  .hint{font-size:12px;color:var(--muted);margin:0}
+  .err{color:var(--warn)}
+  details.card summary{font-weight:700;cursor:pointer;font-size:15px}
+  .guide h3{font-size:14px;margin:12px 0 4px}
+  .guide ol,.guide ul{margin:0;padding-inline-start:20px;line-height:1.6}
+  .guide p{margin:4px 0;line-height:1.6}
+  .guide code{background:#EEE9E0;border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>מדבקות B1</h1>
+  <span class="dot" id="dot"></span>
+  <button class="dark" id="btBle">Bluetooth</button>
+  <button class="dark" id="btUsb">USB</button>
+  <button class="dark" id="btHelp" aria-label="מדריך שימוש">?</button>
+</header>
+<main>
+  <div id="status" style="color:var(--muted);font-size:12px;text-align:center">לא מחובר · אפשר לעצב ולהתחבר כשמוכנים</div>
+  <canvas id="preview" width="384" height="240" aria-label="תצוגה מקדימה של המדבקה"></canvas>
+  <p class="hint" style="text-align:center">48×30 מ"מ · הקש על חלק במדבקה כדי לערוך אותו</p>
+
+  <section class="card">
+    <h2>תבניות מוכנות</h2>
+    <div class="chips" id="cats"></div>
+    <div class="chips" id="tpls"></div>
+  </section>
+
+  <section class="card">
+    <h2>חלוקה (חותכים במספריים לאורך הקו המקווקו)</h2>
+    <div class="seg" id="layouts"></div>
+    <div class="row">
+      <label class="tog"><input type="checkbox" id="cut" checked> קווי חיתוך</label>
+      <label class="tog"><input type="checkbox" id="border"> מסגרת</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 class="grow">עריכת חלק</h2><div class="row" id="partTabs"></div></div>
+    <div class="row">
+      <button id="typeText">טקסט</button>
+      <button id="typeQr">QR</button>
+      <span class="grow"></span>
+      <label class="tog"><input type="checkbox" id="invert"> הפוך (רקע שחור)</label>
+    </div>
+    <label class="f">כותרת <textarea id="title" rows="1" placeholder="למשל: מים"></textarea></label>
+    <label class="f">שורה משנית <input type="text" id="sub" placeholder="למשל: WDT · קפה  ({date} = התאריך של היום)"></label>
+    <label class="f" id="qrWrap" hidden>תוכן ה-QR (קישור, טלפון, טקסט) <input type="text" id="qr" placeholder="https://… או tel:05…"></label>
+    <div id="iconWrap">
+      <div class="hint" style="margin-bottom:6px">אייקון</div>
+      <div class="icons" id="icons"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>הדפסה</h2>
+    <div class="row">
+      <label class="f grow">כהות (1–5) <input type="range" id="density" min="1" max="5" value="3"></label>
+      <label class="f" style="width:90px">עותקים <input type="text" inputmode="numeric" id="qty" value="1"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>השמורים שלי</h2>
+    <div class="row"><input type="text" id="saveName" class="grow" placeholder="שם לשמירה" style="flex:1"><button id="saveBtn">שמור</button></div>
+    <div class="saved" id="savedList"></div>
+  </section>
+  <details class="card guide" id="guide">
+    <summary>מדריך שימוש</summary>
+    <h3>חיבור למדפסת</h3>
+    <ol>
+      <li>להדליק את ה-B1 ולוודא שיש בו גליל מדבקות 50×30.</li>
+      <li>לסגור את אפליקציית NIIMBOT בטלפון אם היא פתוחה – היא תופסת את החיבור.</li>
+      <li><b>Bluetooth</b>: ללחוץ על הכפתור למעלה ולבחור את המדפסת ברשימה שהדפדפן פותח (שם שמתחיל ב-B1). לא צריך לצמד דרך הגדרות הטלפון/מחשב.</li>
+      <li><b>USB</b> (מחשב בלבד): לחבר כבל USB-C, ללחוץ USB ולבחור את היציאה של המדפסת.</li>
+      <li>כשמחובר – הנקודה למעלה נהיית ירוקה.</li>
+    </ol>
+    <h3>עיצוב מדבקה</h3>
+    <ol>
+      <li>לבחור תבנית מוכנה (רחפנים, אלקטרוניקה, בית, לילד) או להתחיל ממה שמוצג.</li>
+      <li>לבחור חלוקה: שלמה, 2 צד לצד, 3 צד לצד או 2 שורות.</li>
+      <li>להקיש על חלק בתצוגה (או על "חלק 1/2/3") ולערוך כותרת, שורה משנית ואייקון.</li>
+      <li>"הפוך" = טקסט לבן על רקע שחור – טוב להבדיל בין דברים דומים במבט אחד.</li>
+      <li>QR: לבחור "QR" ולכתוב קישור, טלפון (<code>tel:05…</code>) או WiFi (<code>WIFI:T:WPA;S:רשת;P:סיסמה;;</code>).</li>
+      <li>אנטר בכותרת = שורה חדשה. <code>{date}</code> = התאריך של היום.</li>
+      <li>הטקסט מתכווץ לבד כדי להיכנס.</li>
+    </ol>
+    <h3>הדפסה וחיתוך</h3>
+    <ul>
+      <li>כהות: 3 בדרך כלל; אם ההדפסה חיוורת – 4. עותקים: עד 50.</li>
+      <li>במדבקה מחולקת מודפס קו מקווקו – גוזרים לאורכו במספריים. כל חלק נשאר מדבקה דביקה.</li>
+      <li>אפשר לכבות את קווי החיתוך ולהוסיף מסגרת.</li>
+    </ul>
+    <h3>שמירה</h3>
+    <p>"שמור" שומר את העיצוב בדפדפן הזה בלבד (לא עובר בין מחשב לטלפון).</p>
+    <h3>בעיות נפוצות</h3>
+    <ul>
+      <li><b>המדפסת לא מופיעה ברשימה</b> – להדליק אותה, לסגור את אפליקציית NIIMBOT, ולנסות שוב.</li>
+      <li><b>"הדפדפן לא תומך"</b> – להשתמש ב-Chrome או Edge במחשב, או Chrome באנדרואיד. אייפון לא נתמך.</li>
+      <li><b>בטלפון Bluetooth לא עובד מקובץ</b> – צריך לפתוח את הדף מכתובת https (למשל GitHub Pages).</li>
+      <li><b>ההדפסה זזה או נחתכת</b> – לוודא שהגליל הוא 50×30 עם רווחים בין המדבקות ושהמכסה סגור.</li>
+    </ul>
+  </details>
+</main>
+<div class="printbar"><button class="primary" id="printBtn">הדפס</button></div>
+
+<script>/*NIIMBLUELIB*/</script>
+<script>/*QRCODE*/</script>
+<script>
+(() => {
+  const W = 384, H = 240; // 48 x 30 mm at 8 dots/mm (B1 printable width = 48 mm)
+  const ICONS = {
+    none: '',
+    drop: 'M12 3C12 3 5 11 5 15a7 7 0 0 0 14 0C19 11 12 3 12 3Z',
+    flame: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-8Z',
+    bolt: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+    battery: 'M2 8h16v8H2Z M18 10.5h3v3h-3 M5 11v2 M8 11v2 M11 11v2',
+    drone: 'M9 9l6 6 M15 9l-6 6 M10 10h4v4h-4Z M6 3.5a2.5 2.5 0 1 0 0.01 0 M18 3.5a2.5 2.5 0 1 0 0.01 0 M6 15.5a2.5 2.5 0 1 0 0.01 0 M18 15.5a2.5 2.5 0 1 0 0.01 0',
+    cup: 'M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z M16 10h2a2 2 0 0 1 0 4h-2 M8 3v3 M12 3v3',
+    warn: 'M12 3 22 20H2Z M12 10v5 M12 17.5v.5',
+    plug: 'M9 2v5 M15 2v5 M6 7h12v4a6 6 0 0 1-12 0Z M12 17v5',
+    chip: 'M7 7h10v10H7Z M9 3v4 M12 3v4 M15 3v4 M9 17v4 M12 17v4 M15 17v4 M3 9h4 M3 12h4 M3 15h4 M17 9h4 M17 12h4 M17 15h4',
+    home: 'M3 11 12 4l9 7v9h-6v-6H9v6H3Z',
+    star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z',
+    heart: 'M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z',
+    snow: 'M12 2v20 M3.3 7l17.4 10 M20.7 7 3.3 17 M9 3.5l3 2 3-2 M9 20.5l3-2 3 2',
+    phone: 'M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2Z'
+  };
+  const ICON_KEYS = Object.keys(ICONS);
+  const LAYOUTS = { one: { n: 1, label: 'שלמה' }, two: { n: 2, label: '2 צד לצד' }, three: { n: 3, label: '3 צד לצד' }, rows: { n: 2, label: '2 שורות' } };
+
+  const P = (title, sub, icon, extra) => Object.assign({ type: 'text', title, sub: sub || '', icon: icon || 'none', invert: false, qr: '' }, extra || {});
+  const TEMPLATES = {
+    'רחפנים': [
+      { name: 'ספריי: מים / אלכוהול', layout: 'two', parts: [P('מים', 'WDT · קפה', 'drop'), P('אלכוהול', 'IPA · ניקוי STACK', 'flame', { invert: true })] },
+      { name: 'סוללות 1–3', layout: 'three', parts: [P('#1', 'LAVA 580', 'battery'), P('#2', 'LAVA 580', 'battery'), P('#3', 'LAVA 580', 'battery')] },
+      { name: 'אם נמצא – להתקשר', layout: 'one', parts: [P('אם מצאת אותי', '[מספר טלפון]', 'none', { type: 'qr', qr: 'tel:[מספר]' })] },
+      { name: 'שם רחפן + טלפון', layout: 'rows', parts: [P('AIR75', 'Edan', 'drone'), P('[טלפון]', 'אם נמצא – להתקשר', 'phone')] },
+      { name: 'סוללה תקולה', layout: 'two', parts: [P('לא לשימוש', 'נפוחה · {date}', 'warn', { invert: true }), P('לבדיקה', 'IR גבוה', 'battery')] }
+    ],
+    'אלקטרוניקה': [
+      { name: 'כבלים ×3', layout: 'three', parts: [P('USB-C', '100W', 'plug'), P('HDMI', '2.1', 'plug'), P('מטען', '65W', 'bolt')] },
+      { name: 'ספק כוח', layout: 'one', parts: [P('12V 2A', 'פלוס במרכז', 'bolt')] },
+      { name: 'קופסת רכיבים', layout: 'rows', parts: [P('נגדים', '0805 · 1%', 'chip'), P('קבלים', '0805 · 10µF', 'chip')] },
+      { name: 'מתחים', layout: 'three', parts: [P('3.3V', '', 'bolt'), P('5V', '', 'bolt'), P('12V', '', 'bolt', { invert: true })] }
+    ],
+    'בית': [
+      { name: 'מקפיא + תאריך', layout: 'two', parts: [P('עוף', 'הוקפא {date}', 'snow'), P('מרק', 'הוקפא {date}', 'snow')] },
+      { name: 'צנצנות ×3', layout: 'three', parts: [P('סוכר', '', 'none'), P('קמח', '', 'none'), P('אורז', '', 'none')] },
+      { name: 'WiFi לאורחים', layout: 'one', parts: [P('WiFi', '[שם הרשת]', 'none', { type: 'qr', qr: 'WIFI:T:WPA;S:[רשת];P:[סיסמה];;' })] },
+      { name: 'מכונת קפה', layout: 'two', parts: [P('ניקוי אבנית', 'אחרון: {date}', 'cup'), P('פילטר מים', 'הוחלף: {date}', 'drop')] }
+    ],
+    'לילד': [
+      { name: 'שם ×3', layout: 'three', parts: [P('[שם]', '', 'star'), P('[שם]', '', 'heart'), P('[שם]', '', 'star')] },
+      { name: 'בקבוק / קופסה', layout: 'two', parts: [P('[שם]', 'בקבוק מים', 'drop'), P('[שם]', 'קופסת אוכל', 'heart')] },
+      { name: 'שם + טלפון הורה', layout: 'rows', parts: [P('[שם הילד]', '', 'star'), P('[טלפון הורה]', 'אמא / אבא', 'phone')] }
+    ]
+  };
+
+  const blank = () => ({ layout: 'two', parts: [P('מים', 'WDT · קפה', 'drop'), P('אלכוהול', 'IPA · ניקוי STACK', 'flame', { invert: true }), P('', '', 'none')], cut: true, border: false });
+  let S = blank();
+  let sel = 0;
+  let client = null;
+  const $ = (id) => document.getElementById(id);
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('b1labels') || '[]'); } catch (e) { return []; } },
+    set(v) { try { localStorage.setItem('b1labels', JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+
+  const today = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getFullYear()).slice(2); };
+  const fill = (t) => (t || '').replaceAll('{date}', today());
+
+  function rects() {
+    const L = LAYOUTS[S.layout];
+    const out = [];
+    for (let i = 0; i < L.n; i++) {
+      if (S.layout === 'rows') out.push({ x: 0, y: Math.round(i * H / 2), w: W, h: Math.round(H / 2) });
+      else { const x0 = Math.round(i * W / L.n), x1 = Math.round((i + 1) * W / L.n); out.push({ x: W - x1, y: 0, w: x1 - x0, h: H }); } // part 1 on the right (RTL)
+    }
+    return out;
+  }
+
+  function fitFont(ctx, text, maxW, maxH, weight) {
+    let size = Math.floor(maxH);
+    const lines = text.split('\n');
+    while (size > 8) {
+      ctx.font = weight + ' ' + size + 'px Heebo, Arial, sans-serif';
+      const wide = Math.max(...lines.map(l => ctx.measureText(l).width));
+      if (wide <= maxW && size * 1.05 * lines.length <= maxH) break;
+      size--;
+    }
+    return size;
+  }
+
+  function drawIcon(ctx, key, cx, cy, size, color) {
+    if (!ICONS[key]) return;
+    ctx.save();
+    ctx.translate(cx - size / 2, cy - size / 2);
+    ctx.scale(size / 24, size / 24);
+    ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.stroke(new Path2D(ICONS[key]));
+    ctx.restore();
+  }
+
+  function drawQr(ctx, text, x, y, size, fg) {
+    try {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      const q = qrcode(0, 'M'); q.addData(text || ' ', 'Byte'); q.make();
+      const n = q.getModuleCount(), m = Math.floor(size / n), off = Math.floor((size - m * n) / 2);
+      ctx.fillStyle = fg;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(x + off + c * m, y + off + r * m, m, m);
+    } catch (e) { /* text too long for QR: leave empty */ }
+  }
+
+  function drawPart(ctx, p, r, idx, forPrint) {
+    const pad = 8, fg = p.invert ? '#fff' : '#000';
+    if (p.invert) { ctx.fillStyle = '#000'; ctx.fillRect(r.x + 3, r.y + 3, r.w - 6, r.h - 6); }
+    const ix = r.x + pad, iy = r.y + pad, iw = r.w - 2 * pad, ih = r.h - 2 * pad;
+    const title = fill(p.title), sub = fill(p.sub);
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+    const horizontal = r.w >= r.h * 1.5; // wide part: icon/QR beside the text
+    if (horizontal) {
+      let tx = ix, tw = iw;
+      const side = ih;
+      if (p.type === 'qr') { drawQr(ctx, fill(p.qr), ix + iw - side, iy, side, fg); tw = iw - side - pad; }
+      else if (p.icon !== 'none') { drawIcon(ctx, p.icon, ix + iw - side * 0.4, iy + ih / 2, side * 0.7, fg); tw = iw - side * 0.85; }
+      const cx = tx + tw / 2;
+      const th = sub ? ih * 0.62 : ih;
+      const ts = fitFont(ctx, title || ' ', tw, th, 900);
+      ctx.font = '900 ' + ts + 'px Heebo, Arial, sans-serif';
+      const lines = (title || '').split('\n');
+      const ty0 = iy + (sub ? th / 2 : ih / 2) - (lines.length - 1) * ts * 0.52;
+      lines.forEach((l, i) => ctx.fillText(l, cx, ty0 + i * ts * 1.04));
+      if (sub) { const ss = fitFont(ctx, sub, tw, ih * 0.3, 700); ctx.font = '700 ' + ss + 'px Heebo, Arial, sans-serif'; ctx.fillText(sub, cx, iy + ih * 0.82); }
+    } else {
+      let top = iy;
+      if (p.type === 'qr') { const side = Math.min(iw, ih * (sub || title ? 0.62 : 1)); drawQr(ctx, fill(p.qr), ix + (iw - side) / 2, iy, side, fg); top = iy + side + 4; }
+      else if (p.icon !== 'none') { const s = Math.min(iw, ih) * 0.36; drawIcon(ctx, p.icon, ix + iw / 2, iy + s / 2 + 2, s, fg); top = iy + s + 8; }
+      const rest = iy + ih - top;
+      const th = sub ? rest * 0.66 : rest;
+      if (title) {
+        const ts = fitFont(ctx, title, iw, Math.min(th, iw * 0.9), 900);
+        ctx.font = '900 ' + ts + 'px Heebo, Arial, sans-serif';
+        const lines = title.split('\n');
+        const ty0 = top + th / 2 - (lines.length - 1) * ts * 0.52;
+        lines.forEach((l, i) => ctx.fillText(l, ix + iw / 2, ty0 + i * ts * 1.04));
+      }
+      if (sub) { const ss = fitFont(ctx, sub, iw, Math.min(rest * 0.3, 30), 700); ctx.font = '700 ' + ss + 'px Heebo, Arial, sans-serif'; ctx.fillText(sub, ix + iw / 2, top + th + (rest - th) / 2); }
+    }
+    if (!forPrint && idx === sel && LAYOUTS[S.layout].n > 1) {
+      ctx.strokeStyle = '#1F6F5C'; ctx.lineWidth = 4; ctx.setLineDash([]); ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+    }
+  }
+
+  function render(ctx, forPrint) {
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const rs = rects();
+    rs.forEach((r, i) => drawPart(ctx, S.parts[i], r, i, forPrint));
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
+    if (S.cut && rs.length > 1) {
+      ctx.setLineDash([6, 5]);
+      for (let i = 1; i < rs.length; i++) {
+        ctx.beginPath();
+        if (S.layout === 'rows') { ctx.moveTo(0, rs[i].y); ctx.lineTo(W, rs[i].y); }
+        else { const x = rs[i].x + rs[i].w; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    if (S.border) { ctx.lineWidth = 3; ctx.strokeRect(1.5, 1.5, W - 3, H - 3); }
+  }
+
+  function printCanvas() {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    render(ctx, true);
+    const img = ctx.getImageData(0, 0, W, H), d = img.data; // hard black/white: the printer prints any non-white pixel
+    for (let i = 0; i < d.length; i += 4) { const v = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) < 140 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  function refresh() {
+    render($('preview').getContext('2d'), false);
+    const n = LAYOUTS[S.layout].n; if (sel >= n) sel = 0;
+    const p = S.parts[sel];
+    $('partTabs').innerHTML = '';
+    if (n > 1) for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.textContent = 'חלק ' + (i + 1); if (i === sel) b.className = 'sel'; b.onclick = () => { sel = i; refresh(); }; $('partTabs').appendChild(b); }
+    $('title').value = p.title; $('sub').value = p.sub; $('qr').value = p.qr; $('invert').checked = p.invert;
+    $('typeText').className = p.type === 'text' ? 'sel' : ''; $('typeQr').className = p.type === 'qr' ? 'sel' : '';
+    $('qrWrap').hidden = p.type !== 'qr'; $('iconWrap').hidden = p.type === 'qr';
+    [...$('icons').children].forEach(b => b.className = b.dataset.k === p.icon ? 'sel' : '');
+    [...$('layouts').children].forEach(b => b.className = b.dataset.k === S.layout ? 'sel' : '');
+    $('cut').checked = S.cut; $('border').checked = S.border;
+  }
+
+  function buildStatic() {
+    for (const k of Object.keys(LAYOUTS)) {
+      const b = document.createElement('button'); b.dataset.k = k;
+      const n = LAYOUTS[k].n;
+      b.innerHTML = '<span class="lay' + (k === 'rows' ? ' rows' : '') + '">' + '<i></i>'.repeat(n) + '</span>' + LAYOUTS[k].label;
+      b.onclick = () => { S.layout = k; refresh(); };
+      $('layouts').appendChild(b);
+    }
+    for (const k of ICON_KEYS) {
+      const b = document.createElement('button'); b.dataset.k = k; b.setAttribute('aria-label', k);
+      if (k === 'none') b.textContent = 'ללא';
+      else { const c = document.createElement('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), k, 24, 24, 40, '#1A1A1A'); b.appendChild(c); }
+      b.onclick = () => { S.parts[sel].icon = k; refresh(); };
+      $('icons').appendChild(b);
+    }
+    let cat = Object.keys(TEMPLATES)[0];
+    const showCat = () => {
+      [...$('cats').children].forEach(b => b.className = b.textContent === cat ? 'sel' : '');
+      $('tpls').innerHTML = '';
+      TEMPLATES[cat].forEach(t => {
+        const b = document.createElement('button'); b.textContent = t.name;
+        b.onclick = () => { const parts = JSON.parse(JSON.stringify(t.parts)); while (parts.length < 3) parts.push(P('', '', 'none')); S = { layout: t.layout, parts, cut: true, border: false }; sel = 0; refresh(); };
+        $('tpls').appendChild(b);
+      });
+    };
+    Object.keys(TEMPLATES).forEach(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => { cat = c; showCat(); }; $('cats').appendChild(b); });
+    showCat();
+  }
+
+  function renderSaved() {
+    const list = store.get(); $('savedList').innerHTML = '';
+    if (!list.length) { $('savedList').innerHTML = '<p class="hint">עוד לא נשמר כלום. עיצובים נשמרים רק בדפדפן הזה.</p>'; return; }
+    list.forEach((it, i) => {
+      const row = document.createElement('div'); row.className = 'row';
+      const open = document.createElement('button'); open.className = 'grow'; open.textContent = it.name; open.onclick = () => { S = JSON.parse(JSON.stringify(it.s)); sel = 0; refresh(); };
+      const del = document.createElement('button'); del.textContent = 'מחק'; del.onclick = () => { const l = store.get(); l.splice(i, 1); store.set(l); renderSaved(); };
+      row.append(open, del); $('savedList').appendChild(row);
+    });
+  }
+
+  const status = (t, bad) => { $('status').textContent = t; $('status').className = bad ? 'err' : ''; };
+
+  async function connect(kind) {
+    const lib = window.niimbluelib;
+    try {
+      if (client) { try { await client.disconnect(); } catch (e) {} }
+      if (kind === 'ble' && !lib.NiimbotBluetoothClient.isAvailable()) throw new Error('הדפדפן הזה לא תומך ב-Bluetooth. השתמש ב-Chrome (מחשב או אנדרואיד).');
+      if (kind === 'usb' && !lib.NiimbotSerialClient.isAvailable()) throw new Error('הדפדפן הזה לא תומך ב-USB. השתמש ב-Chrome או Edge במחשב.');
+      client = kind === 'ble' ? new lib.NiimbotBluetoothClient() : new lib.NiimbotSerialClient();
+      client.on('disconnect', () => { $('dot').className = 'dot'; status('המדפסת התנתקה'); });
+      status('מתחבר…');
+      await client.connect();
+      $('dot').className = 'dot on';
+      status('מחובר · ' + (client.getPrintTaskType() || 'B1') + ' · ' + (kind === 'ble' ? 'Bluetooth' : 'USB'));
+    } catch (e) { $('dot').className = 'dot'; status(String(e.message || e), true); }
+  }
+
+  async function doPrint() {
+    const lib = window.niimbluelib;
+    if (!client || !client.isConnected()) { status('קודם להתחבר: Bluetooth או USB', true); return; }
+    const qty = Math.max(1, Math.min(50, parseInt($('qty').value, 10) || 1));
+    const density = Number($('density').value);
+    const pageColor = lib.PageColorType.SingleColor;
+    const encoded = lib.ImageEncoder.encodeCanvas(printCanvas(), pageColor, 'top');
+    const task = client.protocol.newPrintTask(client.getPrintTaskType() || 'B1', { totalPages: qty, statusPollIntervalMs: 100, statusTimeoutMs: 8000, pageColor, density });
+    $('printBtn').disabled = true; status('מדפיס…');
+    try {
+      await task.printInit();
+      await task.printPage(encoded, qty);
+      await task.waitForFinished();
+      status('הודפס ✓');
+    } catch (e) { status('שגיאת הדפסה: ' + (e.message || e), true); }
+    finally { try { await task.printEnd(); } catch (e) {} $('printBtn').disabled = false; }
+  }
+
+  const cur = () => S.parts[sel];
+  $('title').oninput = (e) => { cur().title = e.target.value; render($('preview').getContext('2d'), false); };
+  $('sub').oninput = (e) => { cur().sub = e.target.value; render($('preview').getContext('2d'), false); };
+  $('qr').oninput = (e) => { cur().qr = e.target.value; render($('preview').getContext('2d'), false); };
+  $('invert').onchange = (e) => { cur().invert = e.target.checked; refresh(); };
+  $('typeText').onclick = () => { cur().type = 'text'; refresh(); };
+  $('typeQr').onclick = () => { cur().type = 'qr'; refresh(); };
+  $('cut').onchange = (e) => { S.cut = e.target.checked; refresh(); };
+  $('border').onchange = (e) => { S.border = e.target.checked; refresh(); };
+  $('btBle').onclick = () => connect('ble');
+  $('btUsb').onclick = () => connect('usb');
+  $('printBtn').onclick = doPrint;
+  $('btHelp').onclick = () => { $('guide').open = true; $('guide').scrollIntoView({ behavior: 'smooth' }); };
+  $('saveBtn').onclick = () => {
+    const name = $('saveName').value.trim() || ('מדבקה ' + today());
+    const l = store.get(); l.unshift({ name, s: JSON.parse(JSON.stringify(S)) });
+    if (store.set(l)) { $('saveName').value = ''; renderSaved(); } else status('לא הצלחתי לשמור בדפדפן הזה', true);
+  };
+  $('preview').onclick = (e) => {
+    const b = e.target.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height;
+    rects().forEach((r, i) => { if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) sel = i; });
+    refresh();
+  };
+
+  buildStatic(); renderSaved(); refresh();
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('900 40px Heebo'), document.fonts.load('700 20px Heebo')]).then(refresh).catch(() => {});
+})();
+</script>
+</body>
+</html>
