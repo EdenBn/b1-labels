@@ -94,12 +94,13 @@
       <label class="tog"><input type="checkbox" id="invert"> לבן על שחור</label>
     </div>
     <label class="f">כותרת (אנטר = שורה חדשה) <textarea id="title" rows="1"></textarea></label>
-    <label class="f">שורה משנית <input type="text" id="sub" placeholder="{date} = התאריך של היום · {n} = מספר רץ"></label>
+    <label class="f">שורה משנית (אנטר = שורה נוספת) <textarea id="sub" rows="1" placeholder="{date} = התאריך של היום · {n} = מספר רץ"></textarea></label>
     <label class="f" id="qrWrap" hidden>תוכן ה-QR (קישור, טלפון, WiFi, טקסט) <input type="text" id="qr" placeholder="https://… או tel:05…"></label>
     <div class="row">
       <label class="f grow">גודל טקסט <input type="range" id="textScale" min="40" max="100" step="5"></label>
       <div class="opts" id="aligns"></div>
     </div>
+    <div class="row"><span class="sub">סידור</span><div class="opts" id="flows"></div></div>
   </section>
 
   <section class="card" id="iconCard">
@@ -131,7 +132,7 @@
     <summary>מדריך שימוש</summary>
     <h3>חיבור למדפסת</h3>
     <ol>
-      <li>להדליק את ה-B1 עם גליל מדבקות 50×30 (עם רווחים בין המדבקות).</li>
+      <li>להדליק את ה-B1 עם גליל מדבקות <bdi>50×30</bdi> (עם רווחים בין המדבקות).</li>
       <li>לסגור את אפליקציית NIIMBOT אם היא פתוחה – היא תופסת את החיבור.</li>
       <li><b>Bluetooth</b>: ללחוץ על הכפתור למעלה ולבחור את המדפסת ברשימה שהדפדפן פותח (שם שמתחיל ב-B1). לא צריך לצמד בהגדרות המכשיר.</li>
       <li><b>USB</b> (מחשב בלבד): לחבר כבל USB-C, ללחוץ USB ולבחור את היציאה של המדפסת.</li>
@@ -139,28 +140,32 @@
     </ol>
     <h3>עיצוב</h3>
     <ol>
-      <li><b>חלוקה</b>: שלמה, 2/3 בצד, 2/3/4 שורות, 1+2 או 4 רבעים. ב-2 בצד, 2 שורות ו-1+2 אפשר לשנות את היחס בין החלקים.</li>
-      <li>להקיש על חלק בתצוגה (או "חלק 1/2/3") – כל חלק נערך בנפרד.</li>
+      <li><b>חלוקה</b>: שלמה, <bdi>2/3</bdi> בצד, <bdi>2/3/4</bdi> שורות, 1+2 או 4 רבעים. ב-2 בצד, 2 שורות ו-1+2 אפשר לשנות את היחס בין החלקים.</li>
+      <li>להקיש על חלק בתצוגה (או "חלק <bdi>1/2/3</bdi>") – כל חלק נערך בנפרד.</li>
       <li><b>סגנון מהיר</b> לחלק: טקסט בלבד, אייקון + טקסט, אזהרה (מעוין), סכנה הפוך, תאריך, QR.</li>
-      <li><b>טקסט</b>: כותרת ושורה משנית; אנטר = שורה חדשה; הגודל מתאים את עצמו, ואפשר להקטין עם "גודל טקסט". יישור: מרכז או לימין.</li>
+      <li><b>טקסט</b>: כותרת ושורה משנית; אנטר = שורה חדשה (בשתיהן); הגודל מתאים את עצמו, ואפשר להקטין עם "גודל טקסט". יישור: מרכז או לימין. <b>סידור</b>: "אחד מתחת לשני", או "בשורה" – הכותרת והשורה המשנית זו ליד זו, טוב לחלקים נמוכים ורחבים.</li>
       <li><b>אייקון</b>: חיפוש בעברית או באנגלית, או לפי קבוצה (אזהרה, אלקטרוניקה, בית, ילדים). מיקום: אוטומטי / למעלה / בצד / ללא. מסגרת: מעוין לאזהרה, עיגול או ריבוע.</li>
       <li><b>לבן על שחור</b>: הופך את החלק – בולט ומבדיל בין דברים דומים.</li>
       <li><b>QR</b>: קישור, טלפון (<code>tel:05…</code>) או WiFi (<code>WIFI:T:WPA;S:רשת;P:סיסמה;;</code>).</li>
       <li>קודים בטקסט: <code>{date}</code> = התאריך של היום, <code>{n}</code> = מספר רץ.</li>
     </ol>
     <h3>סוללות FPV</h3>
-    <p>בוחרים את גודל הסוללה – החלוקה מותאמת לפאה הרחבה שלה, ו-<code>{n}</code> ממספר כל פס. עם "עותקים" ו"מספור מ-" מדפיסים סדרה: למשל 3 עותקים של 3 פסים = סוללות 1–9, והמספור ממשיך מ-10 בהדפסה הבאה.</p>
+    <p>בוחרים את גודל הסוללה – החלוקה מותאמת לפאה שלה, ו-<code>{n}</code> ממספר כל חלק. בפריסטים של <b>½</b> כל חצי הוא סוללה אחת (מספר גדול, תאים + קיבולת, ותאריך בשורה נפרדת שאפשר למחוק), כך שמדבקה אחת מספיקה ל-2 סוללות. עם "עותקים" ו"מספור מ-" מדפיסים סדרה: למשל 3 עותקים של 3 פסים = סוללות <bdi>1–9</bdi>, והמספור ממשיך מ-10 בהדפסה הבאה.</p>
     <table>
       <tr><th>סוללה</th><th>פאה (מ"מ)</th><th>חלוקה</th></tr>
-      <tr><td>1S 280/320, BT2.0 300</td><td>54–67 × 10–12</td><td>3 פסים 48×10</td></tr>
-      <tr><td>1S 480/580/680</td><td>61–80 × 15</td><td>2 פסים 48×15</td></tr>
-      <tr><td>2S–3S קטנה</td><td>≈55–61 × 30+</td><td>שלמה 48×30</td></tr>
-      <tr><td>4S–6S 1300–1500</td><td>≈74–82 × 35–40</td><td>שלמה 48×30</td></tr>
+      <tr><td><bdi>1S 280/320, BT2.0 300</bdi></td><td><bdi>54–67 × 10–12</bdi></td><td>3 פסים <bdi>48×10</bdi></td></tr>
+      <tr><td><bdi>1S 480/580/680</bdi></td><td><bdi>61–80 × 15</bdi></td><td>2 פסים <bdi>48×15</bdi></td></tr>
+      <tr><td><bdi>3S 450</bdi> ארוכה</td><td><bdi>63–66 × 15.5–18</bdi></td><td>½ · <bdi>48×15</bdi></td></tr>
+      <tr><td><bdi>3S 650–850</bdi></td><td><bdi>58–63 × 30–31</bdi> (צד: <bdi>16–25</bdi>)</td><td>שלמה, או ½ · <bdi>24×30</bdi></td></tr>
+      <tr><td><bdi>4S 650–850</bdi></td><td><bdi>58–64 × 30–31.5</bdi> (צד: <bdi>25–33</bdi>)</td><td>½ · <bdi>24×30</bdi>, או ½ · <bdi>48×15</bdi> בצד</td></tr>
+      <tr><td><bdi>4S 1100–1500</bdi></td><td><bdi>72–79 × 34–38</bdi> (צד: <bdi>24.5–34</bdi>)</td><td>שלמה, או ½ · <bdi>24×30</bdi></td></tr>
+      <tr><td><bdi>6S 650–850</bdi></td><td><bdi>61–64.5 × 30.5–31</bdi> (צד: <bdi>36–46</bdi>)</td><td>½ · <bdi>24×30</bdi>, או ½ · <bdi>48×15</bdi> בצד</td></tr>
+      <tr><td><bdi>6S 1100–1500</bdi></td><td><bdi>73–79 × 34–39.5</bdi> (צד: <bdi>33–54</bdi>)</td><td>שלמה, או ½ · <bdi>24×30</bdi></td></tr>
     </table>
-    <p class="sub">מידות לפי יצרנים (BetaFPV LAVA II, CNHL, Tattu). כדאי למדוד את הסוללה שלך לפני הדפסה גדולה.</p>
+    <p class="sub">פאה = אורך × רוחב (הפאה הרחבה); "צד" = העובי, הגובה של הפאה הצדדית. מידות לפי היצרנים והחנויות: BetaFPV LAVA, CNHL (MiniStar, Black Series), Tattu (R-Line), GNB/Gaoneng, Auline – דפי מוצר ב-getfpv.com, racedayquads.com, pyrodrone.com ו-chinahobbyline.com (דצמבר 2026). בין רשימות יש הבדלים של <bdi>1–5</bdi> מ"מ, ו-Tattu משנה מידות בין גרסאות – כדאי למדוד את הסוללה שלך לפני הדפסה גדולה.</p>
     <h3>הדפסה וחיתוך</h3>
     <ul>
-      <li>כהות 3 בדרך כלל; אם חיוור – 4. עד 50 עותקים.</li>
+      <li>כהות 3 בדרך כלל; אם חיוור – <bdi>4.</bdi> עד 50 עותקים.</li>
       <li>במדבקה מחולקת מודפס קו מקווקו – גוזרים לאורכו. כל חלק נשאר דביק.</li>
     </ul>
     <h3>שמירה</h3>
@@ -170,7 +175,7 @@
       <li><b>המדפסת לא מופיעה</b> – להדליק, לסגור את אפליקציית NIIMBOT, לנסות שוב.</li>
       <li><b>"הדפדפן לא תומך"</b> – Chrome או Edge במחשב, Chrome באנדרואיד. אייפון לא נתמך.</li>
       <li><b>בטלפון</b> – לפתוח מהכתובת: <code>edenbn.github.io/b1-labels</code></li>
-      <li><b>ההדפסה זזה או נחתכת</b> – לוודא גליל 50×30 עם רווחים ושהמכסה סגור.</li>
+      <li><b>ההדפסה זזה או נחתכת</b> – לוודא גליל <bdi>50×30</bdi> עם רווחים ושהמכסה סגור.</li>
     </ul>
   </details>
 
@@ -2523,7 +2528,7 @@ var qrcode = function() {
   }
 
   // ---------- data model ----------
-  const PART_DEFAULTS = { type: 'text', title: '', sub: '', icon: 'none', invert: false, qr: '', iconPos: 'auto', frame: 'none', iconScale: 100, textScale: 100, align: 'center' };
+  const PART_DEFAULTS = { type: 'text', title: '', sub: '', icon: 'none', invert: false, qr: '', iconPos: 'auto', frame: 'none', iconScale: 100, textScale: 100, align: 'center', flow: 'stack' };
   const P = (o) => Object.assign({}, PART_DEFAULTS, o);
   const norm = (s) => { // also upgrades designs saved by the first version
     s = Object.assign({ layout: 'two', ratio: 50, cut: true, border: false, parts: [] }, s);
@@ -2536,12 +2541,16 @@ var qrcode = function() {
 
   // FPV battery presets (face sizes from the makers' specs; label must fit the flat face)
   const B = (t, s, extra) => P(Object.assign({ title: t, sub: s, icon: 'battery', iconPos: 'side' }, extra || {}));
+  // half label = one battery: big running number, cells + capacity, date on its own line (delete it if not needed)
+  const HALF = (cap, flow) => P({ title: '#{n}', sub: cap + String.fromCharCode(10) + '{date}', icon: 'battery', iconPos: 'none', flow });
   const BATT = [
     { name: '1S צר · 10–12 מ"מ', note: 'LAVA II 280/320 (54–64×10), BT2.0 300 (≈64–67×10.4–11.8): 3 פסים של 48×10 מ"מ מכל מדבקה.', s: { layout: 'rows3', parts: [B('#{n}', '300mAh'), B('#{n}', '300mAh'), B('#{n}', '300mAh')] } },
     { name: '1S רחב · 15 מ"מ', note: 'LAVA II 480 (61×15.5), 580 (70×15), 680 (80×15): 2 פסים של 48×15 מ"מ מכל מדבקה.', s: { layout: 'rows', ratio: 50, parts: [B('#{n}', 'LAVA 580'), B('#{n}', 'LAVA 580')] } },
     { name: '1S מיני · 4 פסים', note: '4 פסים של 48×7.5 מ"מ – לסוללות 1S צרות כשמספיק רק מספר.', s: { layout: 'rows4', parts: [B('#{n}', ''), B('#{n}', ''), B('#{n}', ''), B('#{n}', '')] } },
-    { name: '2S–3S קטנה', note: '2S/3S 300–650: הפאה הרחבה בדרך כלל ≥30 מ"מ – מדבקה שלמה, או 2 שורות אם הפאה צרה.', s: { layout: 'one', parts: [B('#{n}', '3S 650 · {date}', { textScale: 90 })] } },
-    { name: '4S–6S · 5"', note: '4S/6S 1300–1500 (≈74–82×35–40): מדבקה שלמה 48×30 על הפאה העליונה.', s: { layout: 'big2', ratio: 60, parts: [B('#{n}', '', { iconPos: 'none', textScale: 100 }), P({ title: '6S 1300', icon: 'battery', iconPos: 'top' }), P({ title: '{date}', icon: 'calendar', iconPos: 'top' })] } }
+    { name: '2S–3S קטנה', note: '2S/3S 300–850 (פאה רחבה ≈58–63×30): מדבקה שלמה; ב-3S 450 ארוכה (15.5–18 מ"מ) – "½ · 48×15".', s: { layout: 'one', parts: [B('#{n}', '3S 650 · {date}', { textScale: 90 })] } },
+    { name: '½ · 24×30 · 3S–6S 650–1500', note: 'חצי מדבקה לכל סוללה (מדבקה אחת = 2 סוללות). לפאה הרחבה של 3S 650–850, 4S 650–1500, 6S 650–1500 (רוחב 30–39.5 מ"מ). לא מתאים ל-3S 450 ארוכה (16–18 מ"מ). התאריך בשורה נפרדת – מוחקים אותה אם לא צריך.', s: { layout: 'two', ratio: 50, parts: [HALF('4S 1300', 'stack'), HALF('4S 1300', 'stack')] } },
+    { name: '½ · 48×15 · צד הסוללה', note: 'חצי מדבקה לכל סוללה (מדבקה אחת = 2 סוללות). לפאה הצדדית של 3S–6S (עובי 16–54 מ"מ; ב-3S 650 דקה זה צמוד), או לפאה הרחבה של 3S 450 ארוכה (15.5–18 מ"מ). התאריך בשורה נפרדת – מוחקים אותה אם לא צריך.', s: { layout: 'rows', ratio: 50, parts: [HALF('6S 1300', 'row'), HALF('6S 1300', 'row')] } },
+    { name: '4S–6S · 5"', note: '4S/6S 1300–1500 (פאה רחבה ≈72–79×34–39.5): מדבקה שלמה 48×30 על הפאה העליונה.', s: { layout: 'big2', ratio: 60, parts: [B('#{n}', '', { iconPos: 'none', textScale: 100 }), P({ title: '6S 1300', icon: 'battery', iconPos: 'top' }), P({ title: '{date}', icon: 'calendar', iconPos: 'top' })] } }
   ];
 
   // generic per-part styles
@@ -2559,6 +2568,8 @@ var qrcode = function() {
     set(v) { try { localStorage.setItem('b1labels', JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
   const $ = (id) => document.getElementById(id);
+  // keeps number runs (24×30, 650–1500, 30–39.5) left-to-right inside Hebrew text
+  const iso = (t) => t.replace(/(^|[^\w.])(\d[\w./]*(?:\s?[–×-]\s?\d[\w./]*|,?\s\d[\w./]*)*)/g, (m, a, b) => a + '\u2066' + b + '\u2069');
   const today = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getFullYear()).slice(2); };
   const fill = (t, n) => (t || '').replaceAll('{date}', today()).replaceAll('{n}', String(n));
   const usesN = () => S.parts.slice(0, LAYOUTS[S.layout].n).some(p => /\{n\}/.test(p.title + p.sub + p.qr));
@@ -2612,6 +2623,7 @@ var qrcode = function() {
     if (!title && !sub) return;
     const cx = p.align === 'start' ? x + w : x + w / 2;
     ctx.textAlign = p.align === 'start' ? 'right' : 'center';
+    if (p.flow === 'row' && title && sub) return drawRow(ctx, title, sub, k, p.align, x, y, w, h);
     const th = title ? (sub ? h * 0.64 : h) : 0;
     if (title) {
       const ts = fitFont(ctx, title, w, th * k, 900);
@@ -2623,8 +2635,22 @@ var qrcode = function() {
     if (sub) {
       const sh = title ? h - th : h;
       const ss = fitFont(ctx, sub, w, Math.min(sh * 0.92, title ? 999 : h * k), 700);
-      ctx.font = FONT(700, ss); ctx.fillText(sub, cx, y + th + sh / 2);
+      const sl = sub.split('\n'), lh = ss * 1.05, y0 = y + th + sh / 2 - (sl.length - 1) * lh / 2;
+      ctx.font = FONT(700, ss); sl.forEach((l, i) => ctx.fillText(l, cx, y0 + i * lh));
     }
+  }
+
+  // "row" flow: title and secondary text side by side (title on the right, RTL), for wide, short parts
+  function drawRow(ctx, title, sub, k, align, x, y, w, h) {
+    const width = (t) => Math.max(...t.split('\n').map(l => ctx.measureText(l).width));
+    const ts = fitFont(ctx, title, w * 0.5, h * k, 900); ctx.font = FONT(900, ts); const tw = width(title);
+    const gap = Math.max(8, h * 0.1), sw = w - tw - gap;
+    const ss = Math.min(fitFont(ctx, sub, sw, h * 0.9, 700), Math.floor(ts * 0.6)); ctx.font = FONT(700, ss); const subW = width(sub);
+    const right = align === 'start' ? x + w : x + w / 2 + (tw + gap + subW) / 2;
+    ctx.textAlign = 'right';
+    const lines = (t, size, at) => { const ls = t.split('\n'), lh = size * 1.05, y0 = y + h / 2 - (ls.length - 1) * lh / 2; ls.forEach((l, i) => ctx.fillText(l, at, y0 + i * lh)); };
+    ctx.font = FONT(900, ts); lines(title, ts, right);
+    ctx.font = FONT(700, ss); lines(sub, ss, right - tw - gap);
   }
 
   function drawPart(ctx, p, r, n) {
@@ -2688,6 +2714,7 @@ var qrcode = function() {
     $('qrWrap').hidden = p.type !== 'qr'; $('iconCard').hidden = p.type === 'qr';
     $('textScale').value = p.textScale; $('iconScale').value = p.iconScale;
     [...$('aligns').children].forEach(b => b.className = b.dataset.v === p.align ? 'sel' : '');
+    [...$('flows').children].forEach(b => b.className = b.dataset.v === p.flow ? 'sel' : '');
     [...$('iconPos').children].forEach(b => b.className = b.dataset.v === p.iconPos ? 'sel' : '');
     [...$('frames').children].forEach(b => b.className = b.dataset.v === p.frame ? 'sel' : '');
     [...$('icons').children].forEach(b => b.className = b.dataset.k === p.icon ? 'sel' : '');
@@ -2719,10 +2746,11 @@ var qrcode = function() {
       x.stroke(); b.append(c, document.createTextNode(LAYOUTS[k].label));
       b.onclick = () => { S.layout = k; refresh(); }; $('layouts').appendChild(b);
     }
-    BATT.forEach(t => $('batt').appendChild(btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $('battNote').textContent = t.note; refresh(); })));
+    BATT.forEach(t => { const b = btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $('battNote').textContent = iso(t.note); refresh(); }); b.dir = 'auto'; $('batt').appendChild(b); });
     STYLES.forEach(st => $('styles').appendChild(btn(st.name, () => set(Object.assign({}, st.p, { title: cur().title || st.p.title || '', sub: st.p.sub !== undefined && !cur().sub ? st.p.sub : cur().sub })))));
     GROUPS.forEach(g => $('iconGroups').appendChild(btn(g, () => { iconGroup = g; $('iconSearch').value = ''; buildIcons(); })));
     [['center', 'מרכז'], ['start', 'לימין']].forEach(([v, t]) => { const b = btn(t, () => set({ align: v })); b.dataset.v = v; $('aligns').appendChild(b); });
+    [['stack', 'אחד מתחת לשני'], ['row', 'בשורה']].forEach(([v, t]) => { const b = btn(t, () => set({ flow: v })); b.dataset.v = v; $('flows').appendChild(b); });
     [['auto', 'אוטומטי'], ['top', 'למעלה'], ['side', 'בצד'], ['none', 'ללא']].forEach(([v, t]) => { const b = btn(t, () => set({ iconPos: v })); b.dataset.v = v; $('iconPos').appendChild(b); });
     [['none', 'ללא'], ['diamond', 'מעוין (אזהרה)'], ['circle', 'עיגול'], ['square', 'ריבוע']].forEach(([v, t]) => { const b = btn(t, () => set({ frame: v })); b.dataset.v = v; $('frames').appendChild(b); });
   }

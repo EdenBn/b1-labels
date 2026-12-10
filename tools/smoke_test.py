@@ -3,6 +3,7 @@
 searches icons; fails on JS errors. Screenshots go to tools/out/.
 Needs: pip install playwright && playwright install chromium"""
 import asyncio, pathlib, sys
+sys.stdout.reconfigure(encoding="utf-8")  # Hebrew in the summary line on a Windows console
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools/out"; OUT.mkdir(exist_ok=True)

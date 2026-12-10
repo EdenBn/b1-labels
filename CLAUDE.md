@@ -22,6 +22,7 @@ Uses: home, electronics, labels for the kid, FPV drones. Key feature: split one 
   fails on JS errors, writes screenshots to `tools/out/` (git-ignored).
 
 Workflow: edit `src/app.html` → `python build.py` → `python tools/smoke_test.py` → commit & push.
+Smoke test needs `pip install playwright` + `python -m playwright install chromium-headless-shell`.
 
 ## Hosting (needed for the phone)
 GitHub Pages serves `index.html` from the repo root, branch `main`. Web Bluetooth needs HTTPS
@@ -37,13 +38,22 @@ GitHub Pages serves `index.html` from the repo root, branch `main`. Web Bluetoot
 - Layouts (`rects()`): one, two (ratio), three, rows (ratio), rows3 (3×48×10 mm), rows4 (4×48×7.5 mm),
   big2 (1 big + 2 stacked, ratio), quad. Part 1 is on the right (RTL) / top.
 - Part = `{type: 'text'|'qr', title, sub, icon, invert, qr, iconPos: auto|top|side|none,
-  frame: none|diamond|circle|square, iconScale 50–150, textScale 40–100, align: center|start}`.
+  frame: none|diamond|circle|square, iconScale 50–150, textScale 40–100, align: center|start, flow: stack|row}`.
+  Title and sub both take a newline (Enter) for more lines. `flow: 'row'` (`drawRow()`) puts title and sub side by side
+  (title on the right, sub ≤ 60% of the title size) – for wide, short parts like 48×15.
   `norm()` fills defaults (also upgrades old saved designs). `{date}` → dd.mm.yy, `{n}` → running number.
 - Numbering: with `{n}`, part i of copy j gets `nStart + j·parts + i`; printing then sends one page per copy
   (`printPage(encoded_j, 1)` in a loop) and advances `nStart` afterwards. Without `{n}`: one page × qty.
 - Icons: Lucide SVG → `Image` (data URL), cached per colour, preloaded black + white for printing.
 - `BATT`: FPV battery presets sized to the battery face (BetaFPV LAVA II 1S: 280/320 = 54–64×10 mm,
-  480 = 61×15.5, 580 = 70×15, 680 = 80×15; BT2.0 300 ≈ 64–67×10.4–11.8; 6S 1300–1500 ≈ 74–82×35–40).
+  480 = 61×15.5, 580 = 70×15, 680 = 80×15; BT2.0 300 ≈ 64–67×10.4–11.8; 4S/6S 1300–1500 wide face ≈ 72–79×34–39.5).
+  Half-label presets (one label = 2 batteries, `HALF()`: `#{n}` + "cells capacity" and `{date}` on two lines, no icon):
+  `½ · 24×30` (layout two/50, stack) for the wide face of 3S 650–850, 4S 650–1500, 6S 650–1500 (cell width 30–39.5);
+  `½ · 48×15` (layout rows/50, row) for the side face of 3S–6S (thickness 16–54) or the wide face of long 3S 450 (15.5–18).
+  Sizes (L×W×T mm, Dec 2026): 3S 450 long 63–66×15.5–18×21–23; 3S 650–850 58–63×30–31×16–25; 4S 650–850 58–64×30–31.5×25–33;
+  4S 1100–1500 72–79×34–38×24.5–34; 6S 650–850 61–64.5×30.5–31×36–46; 6S 1100–1500 73–79×34–39.5×33–54.
+  Sources: maker/retailer pages for BetaFPV LAVA, CNHL MiniStar/Black, Tattu R-Line, GNB, Auline on getfpv.com,
+  racedayquads.com, pyrodrone.com, chinahobbyline.com, betafpv.com. Listings differ by 1–5 mm; Tattu changes per R-Line version.
   `STYLES`: generic per-part quick styles (text, icon+text, warning diamond, inverted danger, date, QR).
 - The user asked for generic customisation over specific templates – keep presets few and generic
   (battery sizes are the exception).
@@ -52,6 +62,7 @@ GitHub Pages serves `index.html` from the repo root, branch `main`. Web Bluetoot
 
 ## Status (2026-12-10)
 - v2 (2026-12-10): generic styles, 74 icons with search + frames, 8 layouts, FPV battery presets, numbering.
+- v2.1 (2026-12-10): half-label battery presets (24×30, 48×15), text flow "row", multi-line secondary line.
 - Smoke-tested in headless Chromium (all layouts/presets/styles, no errors). Live: https://edenbn.github.io/b1-labels/
 - **Not yet tested on the real printer.** First real print = the real test (alignment, density, gap detection).
 
