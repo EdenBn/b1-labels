@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מדבקות B1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
@@ -11,48 +11,48 @@
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:15px}
-  header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px}
+  header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 10px}
   header h1{font-size:17px;margin:0;font-weight:900;flex:1}
   .dot{width:10px;height:10px;border-radius:5px;background:#777;display:inline-block}
   .dot.on{background:#4CD08A}
   button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;padding:0 12px;cursor:pointer}
   button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-  button.dark{background:#333;border-color:#333;color:#fff}
+  button.dark{background:#333;border-color:#333;color:#fff;padding:0 10px}
   button.sel{outline:3px solid var(--accent);outline-offset:-3px;font-weight:700}
   button:disabled{opacity:.45}
   main{max-width:560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
-  .card h2{font-size:13px;margin:0;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .card h2{font-size:13px;margin:0;color:var(--muted);font-weight:700}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .grow{flex:1}
-  #preview{width:100%;max-width:480px;aspect-ratio:48/30;align-self:center;border-radius:10px;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.08);background:#fff;touch-action:manipulation;image-rendering:pixelated}
+  #preview{width:100%;max-width:480px;aspect-ratio:48/30;align-self:center;border-radius:10px;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.08);background:#fff;touch-action:manipulation}
   .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-  .chips button{white-space:nowrap;min-height:36px}
+  .chips button{white-space:nowrap;min-height:36px;font-size:13px}
   label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-  input[type=text],textarea,select{font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+  input[type=text],input[type=search],textarea{font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+  input[type=range]{width:100%;accent-color:var(--accent)}
   textarea{resize:vertical;min-height:44px}
-  .icons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-  .icons button{padding:0;min-height:42px;display:flex;align-items:center;justify-content:center}
-  .icons canvas{width:24px;height:24px}
+  .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:208px;overflow-y:auto;padding:2px}
+  .icons button{padding:0;min-height:44px;display:flex;align-items:center;justify-content:center}
+  .icons img{width:24px;height:24px}
   .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:12px}
-  .lay{display:flex;width:36px;height:22px;border:2px solid currentColor;border-radius:3px}
-  .lay i{flex:1;border-inline-start:1.5px dashed currentColor}.lay i:first-child{border:0}
-  .lay.rows{flex-direction:column}.lay.rows i{border-inline-start:0;border-top:1.5px dashed currentColor}.lay.rows i:first-child{border:0}
+  .seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:12px;padding:4px}
+  .seg canvas{width:40px;height:25px}
+  .opts{display:flex;gap:6px;flex-wrap:wrap}
+  .opts button{min-height:34px;font-size:13px;padding:0 10px}
   .tog{display:flex;align-items:center;gap:8px;font-size:14px}
   .tog input{width:20px;height:20px;accent-color:var(--accent)}
-  #status{font-size:12px;color:#ddd}
+  .sub{font-size:12px;color:var(--muted);margin:0}
+  .err{color:var(--warn)}
   .printbar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:12px;display:flex;justify-content:center}
   .printbar button{width:100%;max-width:536px;min-height:52px;font-size:17px}
-  .saved{display:flex;flex-direction:column;gap:6px}
-  .saved .row button.grow{text-align:start}
-  .hint{font-size:12px;color:var(--muted);margin:0}
-  .err{color:var(--warn)}
   details.card summary{font-weight:700;cursor:pointer;font-size:15px}
   .guide h3{font-size:14px;margin:12px 0 4px}
   .guide ol,.guide ul{margin:0;padding-inline-start:20px;line-height:1.6}
   .guide p{margin:4px 0;line-height:1.6}
   .guide code{background:#EEE9E0;border-radius:4px;padding:0 4px}
+  .guide table{border-collapse:collapse;font-size:13px;width:100%}
+  .guide td,.guide th{border-bottom:1px solid var(--line);padding:4px;text-align:start}
 </style>
 </head>
 <body>
@@ -64,19 +64,14 @@
   <button class="dark" id="btHelp" aria-label="מדריך שימוש">?</button>
 </header>
 <main>
-  <div id="status" style="color:var(--muted);font-size:12px;text-align:center">לא מחובר · אפשר לעצב ולהתחבר כשמוכנים</div>
+  <div id="status" class="sub" style="text-align:center">לא מחובר · אפשר לעצב ולהתחבר כשמוכנים</div>
   <canvas id="preview" width="384" height="240" aria-label="תצוגה מקדימה של המדבקה"></canvas>
-  <p class="hint" style="text-align:center">48×30 מ"מ · הקש על חלק במדבקה כדי לערוך אותו</p>
+  <p class="sub" style="text-align:center">48×30 מ"מ · הקש על חלק במדבקה כדי לערוך אותו</p>
 
   <section class="card">
-    <h2>תבניות מוכנות</h2>
-    <div class="chips" id="cats"></div>
-    <div class="chips" id="tpls"></div>
-  </section>
-
-  <section class="card">
-    <h2>חלוקה (חותכים במספריים לאורך הקו המקווקו)</h2>
+    <h2>חלוקת המדבקה</h2>
     <div class="seg" id="layouts"></div>
+    <label class="f" id="ratioWrap">יחס בין החלקים <input type="range" id="ratio" min="25" max="75" step="5" value="50"></label>
     <div class="row">
       <label class="tog"><input type="checkbox" id="cut" checked> קווי חיתוך</label>
       <label class="tog"><input type="checkbox" id="border"> מסגרת</label>
@@ -84,71 +79,101 @@
   </section>
 
   <section class="card">
-    <div class="row"><h2 class="grow">עריכת חלק</h2><div class="row" id="partTabs"></div></div>
-    <div class="row">
+    <h2>סוללות FPV – לפי מידה</h2>
+    <div class="chips" id="batt"></div>
+    <p class="sub" id="battNote">בוחרים גודל: החלוקה מותאמת לפאה של הסוללה. <code>{n}</code> = מספר רץ.</p>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 class="grow">עריכת חלק</h2><div class="opts" id="partTabs"></div></div>
+    <div class="chips" id="styles"></div>
+    <div class="opts">
       <button id="typeText">טקסט</button>
       <button id="typeQr">QR</button>
       <span class="grow"></span>
-      <label class="tog"><input type="checkbox" id="invert"> הפוך (רקע שחור)</label>
+      <label class="tog"><input type="checkbox" id="invert"> לבן על שחור</label>
     </div>
-    <label class="f">כותרת <textarea id="title" rows="1" placeholder="למשל: מים"></textarea></label>
-    <label class="f">שורה משנית <input type="text" id="sub" placeholder="למשל: WDT · קפה  ({date} = התאריך של היום)"></label>
-    <label class="f" id="qrWrap" hidden>תוכן ה-QR (קישור, טלפון, טקסט) <input type="text" id="qr" placeholder="https://… או tel:05…"></label>
-    <div id="iconWrap">
-      <div class="hint" style="margin-bottom:6px">אייקון</div>
-      <div class="icons" id="icons"></div>
+    <label class="f">כותרת (אנטר = שורה חדשה) <textarea id="title" rows="1"></textarea></label>
+    <label class="f">שורה משנית <input type="text" id="sub" placeholder="{date} = התאריך של היום · {n} = מספר רץ"></label>
+    <label class="f" id="qrWrap" hidden>תוכן ה-QR (קישור, טלפון, WiFi, טקסט) <input type="text" id="qr" placeholder="https://… או tel:05…"></label>
+    <div class="row">
+      <label class="f grow">גודל טקסט <input type="range" id="textScale" min="40" max="100" step="5"></label>
+      <div class="opts" id="aligns"></div>
     </div>
+  </section>
+
+  <section class="card" id="iconCard">
+    <div class="row"><h2 class="grow">אייקון</h2><button id="noIcon">בלי אייקון</button></div>
+    <input type="search" id="iconSearch" placeholder="חיפוש: סכנה, סוללה, חשמל, מים…">
+    <div class="chips" id="iconGroups"></div>
+    <div class="icons" id="icons"></div>
+    <div class="row"><span class="sub">מיקום</span><div class="opts" id="iconPos"></div></div>
+    <div class="row"><span class="sub">מסגרת</span><div class="opts" id="frames"></div></div>
+    <label class="f">גודל אייקון <input type="range" id="iconScale" min="50" max="150" step="10"></label>
   </section>
 
   <section class="card">
     <h2>הדפסה</h2>
     <div class="row">
       <label class="f grow">כהות (1–5) <input type="range" id="density" min="1" max="5" value="3"></label>
-      <label class="f" style="width:90px">עותקים <input type="text" inputmode="numeric" id="qty" value="1"></label>
+      <label class="f" style="width:84px">עותקים <input type="text" inputmode="numeric" id="qty" value="1"></label>
+      <label class="f" style="width:84px">מספור מ- <input type="text" inputmode="numeric" id="nStart" value="1"></label>
     </div>
+    <p class="sub">עם <code>{n}</code>: כל חלק וכל עותק מקבלים את המספר הבא (1, 2, 3…).</p>
   </section>
 
   <section class="card">
     <h2>השמורים שלי</h2>
-    <div class="row"><input type="text" id="saveName" class="grow" placeholder="שם לשמירה" style="flex:1"><button id="saveBtn">שמור</button></div>
-    <div class="saved" id="savedList"></div>
+    <div class="row"><input type="text" id="saveName" placeholder="שם לשמירה" style="flex:1"><button id="saveBtn">שמור</button></div>
+    <div id="savedList" style="display:flex;flex-direction:column;gap:6px"></div>
   </section>
-  <details class="card guide" id="guide">
+    <details class="card guide" id="guide">
     <summary>מדריך שימוש</summary>
     <h3>חיבור למדפסת</h3>
     <ol>
-      <li>להדליק את ה-B1 ולוודא שיש בו גליל מדבקות 50×30.</li>
-      <li>לסגור את אפליקציית NIIMBOT בטלפון אם היא פתוחה – היא תופסת את החיבור.</li>
-      <li><b>Bluetooth</b>: ללחוץ על הכפתור למעלה ולבחור את המדפסת ברשימה שהדפדפן פותח (שם שמתחיל ב-B1). לא צריך לצמד דרך הגדרות הטלפון/מחשב.</li>
+      <li>להדליק את ה-B1 עם גליל מדבקות 50×30 (עם רווחים בין המדבקות).</li>
+      <li>לסגור את אפליקציית NIIMBOT אם היא פתוחה – היא תופסת את החיבור.</li>
+      <li><b>Bluetooth</b>: ללחוץ על הכפתור למעלה ולבחור את המדפסת ברשימה שהדפדפן פותח (שם שמתחיל ב-B1). לא צריך לצמד בהגדרות המכשיר.</li>
       <li><b>USB</b> (מחשב בלבד): לחבר כבל USB-C, ללחוץ USB ולבחור את היציאה של המדפסת.</li>
-      <li>כשמחובר – הנקודה למעלה נהיית ירוקה.</li>
+      <li>מחובר = הנקודה למעלה ירוקה.</li>
     </ol>
-    <h3>עיצוב מדבקה</h3>
+    <h3>עיצוב</h3>
     <ol>
-      <li>לבחור תבנית מוכנה (רחפנים, אלקטרוניקה, בית, לילד) או להתחיל ממה שמוצג.</li>
-      <li>לבחור חלוקה: שלמה, 2 צד לצד, 3 צד לצד או 2 שורות.</li>
-      <li>להקיש על חלק בתצוגה (או על "חלק 1/2/3") ולערוך כותרת, שורה משנית ואייקון.</li>
-      <li>"הפוך" = טקסט לבן על רקע שחור – טוב להבדיל בין דברים דומים במבט אחד.</li>
-      <li>QR: לבחור "QR" ולכתוב קישור, טלפון (<code>tel:05…</code>) או WiFi (<code>WIFI:T:WPA;S:רשת;P:סיסמה;;</code>).</li>
-      <li>אנטר בכותרת = שורה חדשה. <code>{date}</code> = התאריך של היום.</li>
-      <li>הטקסט מתכווץ לבד כדי להיכנס.</li>
+      <li><b>חלוקה</b>: שלמה, 2/3 בצד, 2/3/4 שורות, 1+2 או 4 רבעים. ב-2 בצד, 2 שורות ו-1+2 אפשר לשנות את היחס בין החלקים.</li>
+      <li>להקיש על חלק בתצוגה (או "חלק 1/2/3") – כל חלק נערך בנפרד.</li>
+      <li><b>סגנון מהיר</b> לחלק: טקסט בלבד, אייקון + טקסט, אזהרה (מעוין), סכנה הפוך, תאריך, QR.</li>
+      <li><b>טקסט</b>: כותרת ושורה משנית; אנטר = שורה חדשה; הגודל מתאים את עצמו, ואפשר להקטין עם "גודל טקסט". יישור: מרכז או לימין.</li>
+      <li><b>אייקון</b>: חיפוש בעברית או באנגלית, או לפי קבוצה (אזהרה, אלקטרוניקה, בית, ילדים). מיקום: אוטומטי / למעלה / בצד / ללא. מסגרת: מעוין לאזהרה, עיגול או ריבוע.</li>
+      <li><b>לבן על שחור</b>: הופך את החלק – בולט ומבדיל בין דברים דומים.</li>
+      <li><b>QR</b>: קישור, טלפון (<code>tel:05…</code>) או WiFi (<code>WIFI:T:WPA;S:רשת;P:סיסמה;;</code>).</li>
+      <li>קודים בטקסט: <code>{date}</code> = התאריך של היום, <code>{n}</code> = מספר רץ.</li>
     </ol>
+    <h3>סוללות FPV</h3>
+    <p>בוחרים את גודל הסוללה – החלוקה מותאמת לפאה הרחבה שלה, ו-<code>{n}</code> ממספר כל פס. עם "עותקים" ו"מספור מ-" מדפיסים סדרה: למשל 3 עותקים של 3 פסים = סוללות 1–9, והמספור ממשיך מ-10 בהדפסה הבאה.</p>
+    <table>
+      <tr><th>סוללה</th><th>פאה (מ"מ)</th><th>חלוקה</th></tr>
+      <tr><td>1S 280/320, BT2.0 300</td><td>54–67 × 10–12</td><td>3 פסים 48×10</td></tr>
+      <tr><td>1S 480/580/680</td><td>61–80 × 15</td><td>2 פסים 48×15</td></tr>
+      <tr><td>2S–3S קטנה</td><td>≈55–61 × 30+</td><td>שלמה 48×30</td></tr>
+      <tr><td>4S–6S 1300–1500</td><td>≈74–82 × 35–40</td><td>שלמה 48×30</td></tr>
+    </table>
+    <p class="sub">מידות לפי יצרנים (BetaFPV LAVA II, CNHL, Tattu). כדאי למדוד את הסוללה שלך לפני הדפסה גדולה.</p>
     <h3>הדפסה וחיתוך</h3>
     <ul>
-      <li>כהות: 3 בדרך כלל; אם ההדפסה חיוורת – 4. עותקים: עד 50.</li>
-      <li>במדבקה מחולקת מודפס קו מקווקו – גוזרים לאורכו במספריים. כל חלק נשאר מדבקה דביקה.</li>
-      <li>אפשר לכבות את קווי החיתוך ולהוסיף מסגרת.</li>
+      <li>כהות 3 בדרך כלל; אם חיוור – 4. עד 50 עותקים.</li>
+      <li>במדבקה מחולקת מודפס קו מקווקו – גוזרים לאורכו. כל חלק נשאר דביק.</li>
     </ul>
     <h3>שמירה</h3>
-    <p>"שמור" שומר את העיצוב בדפדפן הזה בלבד (לא עובר בין מחשב לטלפון).</p>
+    <p>"שמור" שומר בדפדפן הזה בלבד (לא עובר בין מחשב לטלפון).</p>
     <h3>בעיות נפוצות</h3>
     <ul>
-      <li><b>המדפסת לא מופיעה ברשימה</b> – להדליק אותה, לסגור את אפליקציית NIIMBOT, ולנסות שוב.</li>
-      <li><b>"הדפדפן לא תומך"</b> – להשתמש ב-Chrome או Edge במחשב, או Chrome באנדרואיד. אייפון לא נתמך.</li>
-      <li><b>בטלפון Bluetooth לא עובד מקובץ</b> – צריך לפתוח את הדף מכתובת https (למשל GitHub Pages).</li>
-      <li><b>ההדפסה זזה או נחתכת</b> – לוודא שהגליל הוא 50×30 עם רווחים בין המדבקות ושהמכסה סגור.</li>
+      <li><b>המדפסת לא מופיעה</b> – להדליק, לסגור את אפליקציית NIIMBOT, לנסות שוב.</li>
+      <li><b>"הדפדפן לא תומך"</b> – Chrome או Edge במחשב, Chrome באנדרואיד. אייפון לא נתמך.</li>
+      <li><b>בטלפון</b> – לפתוח מהכתובת: <code>edenbn.github.io/b1-labels</code></li>
+      <li><b>ההדפסה זזה או נחתכת</b> – לוודא גליל 50×30 עם רווחים ושהמכסה סגור.</li>
     </ul>
   </details>
+
 </main>
 <div class="printbar"><button class="primary" id="printBtn">הדפס</button></div>
 
@@ -2466,99 +2491,98 @@ var qrcode = function() {
 </script>
 <script>
 (() => {
-  const W = 384, H = 240; // 48 x 30 mm at 8 dots/mm (B1 printable width = 48 mm)
-  const ICONS = {
-    none: '',
-    drop: 'M12 3C12 3 5 11 5 15a7 7 0 0 0 14 0C19 11 12 3 12 3Z',
-    flame: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-8Z',
-    bolt: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
-    battery: 'M2 8h16v8H2Z M18 10.5h3v3h-3 M5 11v2 M8 11v2 M11 11v2',
-    drone: 'M9 9l6 6 M15 9l-6 6 M10 10h4v4h-4Z M6 3.5a2.5 2.5 0 1 0 0.01 0 M18 3.5a2.5 2.5 0 1 0 0.01 0 M6 15.5a2.5 2.5 0 1 0 0.01 0 M18 15.5a2.5 2.5 0 1 0 0.01 0',
-    cup: 'M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z M16 10h2a2 2 0 0 1 0 4h-2 M8 3v3 M12 3v3',
-    warn: 'M12 3 22 20H2Z M12 10v5 M12 17.5v.5',
-    plug: 'M9 2v5 M15 2v5 M6 7h12v4a6 6 0 0 1-12 0Z M12 17v5',
-    chip: 'M7 7h10v10H7Z M9 3v4 M12 3v4 M15 3v4 M9 17v4 M12 17v4 M15 17v4 M3 9h4 M3 12h4 M3 15h4 M17 9h4 M17 12h4 M17 15h4',
-    home: 'M3 11 12 4l9 7v9h-6v-6H9v6H3Z',
-    star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z',
-    heart: 'M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z',
-    snow: 'M12 2v20 M3.3 7l17.4 10 M20.7 7 3.3 17 M9 3.5l3 2 3-2 M9 20.5l3-2 3 2',
-    phone: 'M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2Z'
-  };
-  const ICON_KEYS = Object.keys(ICONS);
-  const LAYOUTS = { one: { n: 1, label: 'שלמה' }, two: { n: 2, label: '2 צד לצד' }, three: { n: 3, label: '3 צד לצד' }, rows: { n: 2, label: '2 שורות' } };
+  const W = 384, H = 240, MM = 8; // 48 x 30 mm at 8 dots/mm (B1 printable width = 48 mm)
+  const ICONS = [["triangle-alert", "אזהרה", "אזהרה זהירות סכנה warning", "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />"], ["octagon-alert", "אזהרה", "עצור סכנה stop", "<path d=\"M12 16h.01\" /> <path d=\"M12 8v4\" /> <path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\" />"], ["skull", "אזהרה", "רעל מוות poison toxic", "<path d=\"m12.5 17-.5-1-.5 1z\" /> <path d=\"M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z\" /> <circle cx=\"15\" cy=\"12\" r=\"1\" /> <circle cx=\"9\" cy=\"12\" r=\"1\" />"], ["biohazard", "אזהרה", "ביולוגי biohazard", "<circle cx=\"12\" cy=\"11.9\" r=\"2\" /> <path d=\"M6.7 3.4c-.9 2.5 0 5.2 2.2 6.7C6.5 9 3.7 9.6 2 11.6\" /> <path d=\"m8.9 10.1 1.4.8\" /> <path d=\"M17.3 3.4c.9 2.5 0 5.2-2.2 6.7 2.4-1.2 5.2-.6 6.9 1.5\" /> <path d=\"m15.1 10.1-1.4.8\" /> <path d=\"M16.7 20.8c-2.6-.4-4.6-2.6-4.7-5.3-.2 2.6-2.1 4.8-4.7 5.2\" /> <path d=\"M12 13.9v1.6\" /> <path d=\"M13.5 5.4q-1.5-.3-3 0\" /> <path d=\"M17 16.4c.7-.7 1.2-1.6 1.5-2.5\" /> <path d=\"M5.5 13.9c.3.9.8 1.8 1.5 2.5\" />"], ["radiation", "אזהרה", "קרינה radiation", "<path d=\"M12 12h.01\" /> <path d=\"M14 15.464a4 4 0 0 1-4 0l-2.472 4.282a1 1 0 0 0 .465 1.416 10 10 0 0 0 8.014 0 1 1 0 0 0 .465-1.416z\" /> <path d=\"M16 12a4 4 0 0 0-2-3.464l2.472-4.282a1 1 0 0 1 1.46-.305 10 10 0 0 1 4.006 6.94A1 1 0 0 1 21 12z\" /> <path d=\"M8 12a4 4 0 0 1 2-3.464L7.528 4.254a1 1 0 0 0-1.46-.305 10 10 0 0 0-4.006 6.94A1 1 0 0 0 3 12z\" />"], ["flame", "אזהרה", "אש דליק flammable fire", "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />"], ["zap", "אזהרה", "חשמל מתח high voltage", "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />"], ["ban", "אזהרה", "אסור no", "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M4.929 4.929 19.07 19.071\" />"], ["hand", "אזהרה", "לא לגעת stop hand", "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />"], ["thermometer", "אזהרה", "חם טמפרטורה hot", "<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\" />"], ["eye-off", "אזהרה", "לא להסתכל laser", "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />"], ["circle-alert", "אזהרה", "שים לב alert", "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />"], ["info", "אזהרה", "מידע info", "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />"], ["shield", "אזהרה", "הגנה safe", "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />"], ["check", "אזהרה", "תקין ok", "<path d=\"M20 6 9 17l-5-5\" />"], ["x", "אזהרה", "לא תקין bad", "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"], ["battery", "אלקטרוניקה", "סוללה battery", "<path d=\"M22 14v-4\" /> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\" />"], ["battery-warning", "אלקטרוניקה", "סוללה תקולה battery", "<path d=\"M10 16h.01\" /> <path d=\"M10 8v4\" /> <path d=\"M14 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2\" /> <path d=\"M22 14v-4\" /> <path d=\"M6 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2\" />"], ["battery-charging", "אלקטרוניקה", "טעינה charge", "<path d=\"m11 7-3 5h4l-3 5\" /> <path d=\"M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935\" /> <path d=\"M22 14v-4\" /> <path d=\"M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936\" />"], ["plug", "אלקטרוניקה", "תקע plug", "<path d=\"M12 22v-5\" /> <path d=\"M15 8V2\" /> <path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\" /> <path d=\"M9 8V2\" />"], ["cable", "אלקטרוניקה", "כבל cable", "<path d=\"M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z\" /> <path d=\"M17 21v-2\" /> <path d=\"M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10\" /> <path d=\"M21 21v-2\" /> <path d=\"M3 5V3\" /> <path d=\"M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z\" /> <path d=\"M7 5V3\" />"], ["usb", "אלקטרוניקה", "usb", "<circle cx=\"10\" cy=\"7\" r=\"1\" /> <circle cx=\"4\" cy=\"20\" r=\"1\" /> <path d=\"M4.7 19.3 19 5\" /> <path d=\"m21 3-3 1 2 2Z\" /> <path d=\"M9.26 7.68 5 12l2 5\" /> <path d=\"m10 14 5 2 3.5-3.5\" /> <path d=\"m18 12 1-1 1 1-1 1Z\" />"], ["cpu", "אלקטרוניקה", "שבב רכיב chip", "<path d=\"M12 20v2\" /> <path d=\"M12 2v2\" /> <path d=\"M17 20v2\" /> <path d=\"M17 2v2\" /> <path d=\"M2 12h2\" /> <path d=\"M2 17h2\" /> <path d=\"M2 7h2\" /> <path d=\"M20 12h2\" /> <path d=\"M20 17h2\" /> <path d=\"M20 7h2\" /> <path d=\"M7 20v2\" /> <path d=\"M7 2v2\" /> <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /> <rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" />"], ["wifi", "אלקטרוניקה", "wifi רשת", "<path d=\"M12 20h.01\" /> <path d=\"M2 8.82a15 15 0 0 1 20 0\" /> <path d=\"M5 12.859a10 10 0 0 1 14 0\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />"], ["lightbulb", "אלקטרוניקה", "נורה light", "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />"], ["fan", "אלקטרוניקה", "מאוורר fan", "<path d=\"M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z\" /> <path d=\"M12 12v.01\" />"], ["magnet", "אלקטרוניקה", "מגנט magnet", "<path d=\"m12 15 4 4\" /> <path d=\"M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z\" /> <path d=\"m5 8 4 4\" />"], ["gauge", "אלקטרוניקה", "מד gauge", "<path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />"], ["camera", "אלקטרוניקה", "מצלמה camera", "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />"], ["gamepad-2", "אלקטרוניקה", "שלט משחק controller", "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\" />"], ["plane", "אלקטרוניקה", "מטוס plane", "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\" />"], ["drone", "אלקטרוניקה", "רחפן drone fpv", "<path d=\"M9 9l6 6\"/><path d=\"M15 9l-6 6\"/><rect x=\"10\" y=\"10\" width=\"4\" height=\"4\"/><circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"18\" r=\"2.5\"/>"], ["cog", "אלקטרוניקה", "הגדרות gear", "<path d=\"M11 10.27 7 3.34\" /> <path d=\"m11 13.73-4 6.93\" /> <path d=\"M12 22v-2\" /> <path d=\"M12 2v2\" /> <path d=\"M14 12h8\" /> <path d=\"m17 20.66-1-1.73\" /> <path d=\"m17 3.34-1 1.73\" /> <path d=\"M2 12h2\" /> <path d=\"m20.66 17-1.73-1\" /> <path d=\"m20.66 7-1.73 1\" /> <path d=\"m3.34 17 1.73-1\" /> <path d=\"m3.34 7 1.73 1\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"8\" />"], ["wrench", "אלקטרוניקה", "מפתח כלי wrench", "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />"], ["hammer", "אלקטרוניקה", "פטיש hammer", "<path d=\"m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9\" /> <path d=\"m18 15 4-4\" /> <path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\" />"], ["scissors", "אלקטרוניקה", "מספריים scissors", "<circle cx=\"6\" cy=\"6\" r=\"3\" /> <path d=\"M8.12 8.12 12 12\" /> <path d=\"M20 4 8.12 15.88\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <path d=\"M14.8 14.8 20 20\" />"], ["house", "בית", "בית home", "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />"], ["snowflake", "בית", "מקפיא קפוא frozen", "<path d=\"m10 20-1.25-2.5L6 18\" /> <path d=\"M10 4 8.75 6.5 6 6\" /> <path d=\"m14 20 1.25-2.5L18 18\" /> <path d=\"m14 4 1.25 2.5L18 6\" /> <path d=\"m17 21-3-6h-4\" /> <path d=\"m17 3-3 6 1.5 3\" /> <path d=\"M2 12h6.5L10 9\" /> <path d=\"m20 10-1.5 2 1.5 2\" /> <path d=\"M22 12h-6.5L14 15\" /> <path d=\"m4 10 1.5 2L4 14\" /> <path d=\"m7 21 3-6-1.5-3\" /> <path d=\"m7 3 3 6h4\" />"], ["coffee", "בית", "קפה coffee", "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />"], ["utensils", "בית", "אוכל food", "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />"], ["glass-water", "בית", "מים כוס water", "<path d=\"M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z\" /> <path d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\" />"], ["droplet", "בית", "טיפה מים נוזל water", "<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\" />"], ["spray-can", "בית", "ספריי spray", "<path d=\"m12 19 8-3\" /> <path d=\"M14 6h-2\" /> <path d=\"M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172\" /> <path d=\"m20 11-8 3\" /> <path d=\"M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z\" /> <path d=\"M4 10h.01\" /> <path d=\"M4 2h.01\" /> <path d=\"M4 6h.01\" /> <path d=\"M8 4h.01\" /> <path d=\"M8 8h.01\" />"], ["flask-conical", "בית", "כימיקל מעבדה chemical", "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" /> <path d=\"M6.453 15h11.094\" /> <path d=\"M8.5 2h7\" />"], ["test-tube", "בית", "מבחנה tube", "<path d=\"M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2\" /> <path d=\"M8.5 2h7\" /> <path d=\"M14.5 16h-5\" />"], ["pill", "בית", "תרופה pill", "<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\" /> <path d=\"m8.5 8.5 7 7\" />"], ["leaf", "בית", "צמח leaf", "<path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\" /> <path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\" />"], ["apple", "בית", "פרי fruit", "<path d=\"M12 6.528V3a1 1 0 0 1 1-1\" /> <path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\" />"], ["recycle", "בית", "מיחזור recycle", "<path d=\"M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5\" /> <path d=\"M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12\" /> <path d=\"m14 16-3 3 3 3\" /> <path d=\"M8.293 13.596 7.196 9.5 3.1 10.598\" /> <path d=\"m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843\" /> <path d=\"m13.378 9.633 4.096 1.098 1.097-4.096\" />"], ["trash-2", "בית", "פח trash", "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />"], ["key", "בית", "מפתח key", "<path d=\"m2 21 9.6-9.6\" /> <path d=\"m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19\" /> <circle cx=\"15.5\" cy=\"7.5\" r=\"5.5\" />"], ["lock", "בית", "נעול lock", "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />"], ["tag", "בית", "תג tag", "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />"], ["calendar", "בית", "תאריך calendar", "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />"], ["clock", "בית", "שעה clock", "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />"], ["package", "בית", "חבילה package", "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />"], ["box", "בית", "קופסה box", "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" /> <path d=\"m3.3 7 8.7 5 8.7-5\" /> <path d=\"M12 22V12\" />"], ["archive", "בית", "ארכיון archive", "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /> <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /> <path d=\"M10 12h4\" />"], ["fuel", "בית", "דלק fuel", "<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /> <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /> <path d=\"M2 21h13\" /> <path d=\"M3 9h11\" />"], ["car", "בית", "רכב car", "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />"], ["bike", "בית", "אופניים bike", "<path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\" /> <circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\" /> <circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" /> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" />"], ["sun", "בית", "שמש sun", "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />"], ["moon", "בית", "ירח moon", "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />"], ["bell", "בית", "פעמון bell", "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />"], ["baby", "ילדים ועוד", "תינוק baby", "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />"], ["heart", "ילדים ועוד", "לב heart", "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />"], ["star", "ילדים ועוד", "כוכב star", "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />"], ["gift", "ילדים ועוד", "מתנה gift", "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />"], ["paw-print", "ילדים ועוד", "חיה pet", "<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z\" />"], ["shirt", "ילדים ועוד", "בגדים shirt", "<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" />"], ["book", "ילדים ועוד", "ספר book", "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />"], ["pencil", "ילדים ועוד", "עיפרון pencil", "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />"], ["music", "ילדים ועוד", "מוזיקה music", "<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" /> <circle cx=\"6\" cy=\"19\" r=\"3\" />"], ["phone", "ילדים ועוד", "טלפון phone", "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />"]];
+  const ICON = {}; ICONS.forEach(([k, g, kw, inner]) => ICON[k] = { g, kw, inner });
+  const GROUPS = [...new Set(ICONS.map(i => i[1]))];
 
-  const P = (title, sub, icon, extra) => Object.assign({ type: 'text', title, sub: sub || '', icon: icon || 'none', invert: false, qr: '' }, extra || {});
-  const TEMPLATES = {
-    'רחפנים': [
-      { name: 'ספריי: מים / אלכוהול', layout: 'two', parts: [P('מים', 'WDT · קפה', 'drop'), P('אלכוהול', 'IPA · ניקוי STACK', 'flame', { invert: true })] },
-      { name: 'סוללות 1–3', layout: 'three', parts: [P('#1', 'LAVA 580', 'battery'), P('#2', 'LAVA 580', 'battery'), P('#3', 'LAVA 580', 'battery')] },
-      { name: 'אם נמצא – להתקשר', layout: 'one', parts: [P('אם מצאת אותי', '[מספר טלפון]', 'none', { type: 'qr', qr: 'tel:[מספר]' })] },
-      { name: 'שם רחפן + טלפון', layout: 'rows', parts: [P('AIR75', 'Edan', 'drone'), P('[טלפון]', 'אם נמצא – להתקשר', 'phone')] },
-      { name: 'סוללה תקולה', layout: 'two', parts: [P('לא לשימוש', 'נפוחה · {date}', 'warn', { invert: true }), P('לבדיקה', 'IR גבוה', 'battery')] }
-    ],
-    'אלקטרוניקה': [
-      { name: 'כבלים ×3', layout: 'three', parts: [P('USB-C', '100W', 'plug'), P('HDMI', '2.1', 'plug'), P('מטען', '65W', 'bolt')] },
-      { name: 'ספק כוח', layout: 'one', parts: [P('12V 2A', 'פלוס במרכז', 'bolt')] },
-      { name: 'קופסת רכיבים', layout: 'rows', parts: [P('נגדים', '0805 · 1%', 'chip'), P('קבלים', '0805 · 10µF', 'chip')] },
-      { name: 'מתחים', layout: 'three', parts: [P('3.3V', '', 'bolt'), P('5V', '', 'bolt'), P('12V', '', 'bolt', { invert: true })] }
-    ],
-    'בית': [
-      { name: 'מקפיא + תאריך', layout: 'two', parts: [P('עוף', 'הוקפא {date}', 'snow'), P('מרק', 'הוקפא {date}', 'snow')] },
-      { name: 'צנצנות ×3', layout: 'three', parts: [P('סוכר', '', 'none'), P('קמח', '', 'none'), P('אורז', '', 'none')] },
-      { name: 'WiFi לאורחים', layout: 'one', parts: [P('WiFi', '[שם הרשת]', 'none', { type: 'qr', qr: 'WIFI:T:WPA;S:[רשת];P:[סיסמה];;' })] },
-      { name: 'מכונת קפה', layout: 'two', parts: [P('ניקוי אבנית', 'אחרון: {date}', 'cup'), P('פילטר מים', 'הוחלף: {date}', 'drop')] }
-    ],
-    'לילד': [
-      { name: 'שם ×3', layout: 'three', parts: [P('[שם]', '', 'star'), P('[שם]', '', 'heart'), P('[שם]', '', 'star')] },
-      { name: 'בקבוק / קופסה', layout: 'two', parts: [P('[שם]', 'בקבוק מים', 'drop'), P('[שם]', 'קופסת אוכל', 'heart')] },
-      { name: 'שם + טלפון הורה', layout: 'rows', parts: [P('[שם הילד]', '', 'star'), P('[טלפון הורה]', 'אמא / אבא', 'phone')] }
-    ]
+  // ---------- layouts: rectangles in px; part 1 is on the right (RTL) / top ----------
+  const LAYOUTS = {
+    one:   { n: 1, label: 'שלמה' },
+    two:   { n: 2, label: '2 בצד' },
+    three: { n: 3, label: '3 בצד' },
+    rows:  { n: 2, label: '2 שורות' },
+    rows3: { n: 3, label: '3 שורות' },
+    big2:  { n: 3, label: '1 + 2' },
+    quad:  { n: 4, label: '4 רבעים' },
+    rows4: { n: 4, label: '4 שורות' }
   };
+  function rects(L, ratio) {
+    const r = ratio / 100, out = [];
+    const col = (x0, x1) => ({ x: W - x1, w: x1 - x0 });
+    switch (L) {
+      case 'one': return [{ x: 0, y: 0, w: W, h: H }];
+      case 'two': { const a = Math.round(W * r); return [Object.assign(col(0, a), { y: 0, h: H }), Object.assign(col(a, W), { y: 0, h: H })]; }
+      case 'three': for (let i = 0; i < 3; i++) out.push(Object.assign(col(Math.round(i * W / 3), Math.round((i + 1) * W / 3)), { y: 0, h: H })); return out;
+      case 'rows': { const a = Math.round(H * r); return [{ x: 0, y: 0, w: W, h: a }, { x: 0, y: a, w: W, h: H - a }]; }
+      case 'rows3': for (let i = 0; i < 3; i++) out.push({ x: 0, y: i * 80, w: W, h: 80 }); return out;
+      case 'rows4': for (let i = 0; i < 4; i++) out.push({ x: 0, y: i * 60, w: W, h: 60 }); return out;
+      case 'big2': { const a = Math.round(W * r); return [Object.assign(col(0, a), { y: 0, h: H }), Object.assign(col(a, W), { y: 0, h: H / 2 }), Object.assign(col(a, W), { y: H / 2, h: H / 2 })]; }
+      case 'quad': return [Object.assign(col(0, W / 2), { y: 0, h: H / 2 }), Object.assign(col(W / 2, W), { y: 0, h: H / 2 }), Object.assign(col(0, W / 2), { y: H / 2, h: H / 2 }), Object.assign(col(W / 2, W), { y: H / 2, h: H / 2 })];
+    }
+  }
 
-  const blank = () => ({ layout: 'two', parts: [P('מים', 'WDT · קפה', 'drop'), P('אלכוהול', 'IPA · ניקוי STACK', 'flame', { invert: true }), P('', '', 'none')], cut: true, border: false });
-  let S = blank();
-  let sel = 0;
-  let client = null;
-  const $ = (id) => document.getElementById(id);
+  // ---------- data model ----------
+  const PART_DEFAULTS = { type: 'text', title: '', sub: '', icon: 'none', invert: false, qr: '', iconPos: 'auto', frame: 'none', iconScale: 100, textScale: 100, align: 'center' };
+  const P = (o) => Object.assign({}, PART_DEFAULTS, o);
+  const norm = (s) => { // also upgrades designs saved by the first version
+    s = Object.assign({ layout: 'two', ratio: 50, cut: true, border: false, parts: [] }, s);
+    if (!LAYOUTS[s.layout]) s.layout = 'one';
+    s.parts = s.parts.map(P); while (s.parts.length < 4) s.parts.push(P({}));
+    return s;
+  };
+  let S = norm({ layout: 'two', parts: [P({ title: 'מים', sub: 'WDT · קפה', icon: 'droplet' }), P({ title: 'אלכוהול', sub: 'IPA · ניקוי', icon: 'flame', invert: true })] });
+  let sel = 0, client = null, iconGroup = GROUPS[0];
+
+  // FPV battery presets (face sizes from the makers' specs; label must fit the flat face)
+  const B = (t, s, extra) => P(Object.assign({ title: t, sub: s, icon: 'battery', iconPos: 'side' }, extra || {}));
+  const BATT = [
+    { name: '1S צר · 10–12 מ"מ', note: 'LAVA II 280/320 (54–64×10), BT2.0 300 (≈64–67×10.4–11.8): 3 פסים של 48×10 מ"מ מכל מדבקה.', s: { layout: 'rows3', parts: [B('#{n}', '300mAh'), B('#{n}', '300mAh'), B('#{n}', '300mAh')] } },
+    { name: '1S רחב · 15 מ"מ', note: 'LAVA II 480 (61×15.5), 580 (70×15), 680 (80×15): 2 פסים של 48×15 מ"מ מכל מדבקה.', s: { layout: 'rows', ratio: 50, parts: [B('#{n}', 'LAVA 580'), B('#{n}', 'LAVA 580')] } },
+    { name: '1S מיני · 4 פסים', note: '4 פסים של 48×7.5 מ"מ – לסוללות 1S צרות כשמספיק רק מספר.', s: { layout: 'rows4', parts: [B('#{n}', ''), B('#{n}', ''), B('#{n}', ''), B('#{n}', '')] } },
+    { name: '2S–3S קטנה', note: '2S/3S 300–650: הפאה הרחבה בדרך כלל ≥30 מ"מ – מדבקה שלמה, או 2 שורות אם הפאה צרה.', s: { layout: 'one', parts: [B('#{n}', '3S 650 · {date}', { textScale: 90 })] } },
+    { name: '4S–6S · 5"', note: '4S/6S 1300–1500 (≈74–82×35–40): מדבקה שלמה 48×30 על הפאה העליונה.', s: { layout: 'big2', ratio: 60, parts: [B('#{n}', '', { iconPos: 'none', textScale: 100 }), P({ title: '6S 1300', icon: 'battery', iconPos: 'top' }), P({ title: '{date}', icon: 'calendar', iconPos: 'top' })] } }
+  ];
+
+  // generic per-part styles
+  const STYLES = [
+    { name: 'טקסט בלבד', p: { type: 'text', icon: 'none', frame: 'none', invert: false } },
+    { name: 'אייקון + טקסט', p: { type: 'text', icon: 'tag', iconPos: 'auto', frame: 'none' } },
+    { name: 'אזהרה', p: { type: 'text', title: 'זהירות', icon: 'triangle-alert', frame: 'diamond', iconPos: 'auto', invert: false } },
+    { name: 'סכנה הפוך', p: { type: 'text', title: 'סכנה', icon: 'skull', frame: 'none', invert: true } },
+    { name: 'תאריך', p: { type: 'text', sub: '{date}', icon: 'calendar' } },
+    { name: 'QR', p: { type: 'qr', qr: 'https://', sub: '' } }
+  ];
 
   const store = {
     get() { try { return JSON.parse(localStorage.getItem('b1labels') || '[]'); } catch (e) { return []; } },
     set(v) { try { localStorage.setItem('b1labels', JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
-
+  const $ = (id) => document.getElementById(id);
   const today = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getFullYear()).slice(2); };
-  const fill = (t) => (t || '').replaceAll('{date}', today());
+  const fill = (t, n) => (t || '').replaceAll('{date}', today()).replaceAll('{n}', String(n));
+  const usesN = () => S.parts.slice(0, LAYOUTS[S.layout].n).some(p => /\{n\}/.test(p.title + p.sub + p.qr));
+  const nStart = () => Math.max(0, parseInt($('nStart').value, 10) || 1);
 
-  function rects() {
-    const L = LAYOUTS[S.layout];
-    const out = [];
-    for (let i = 0; i < L.n; i++) {
-      if (S.layout === 'rows') out.push({ x: 0, y: Math.round(i * H / 2), w: W, h: Math.round(H / 2) });
-      else { const x0 = Math.round(i * W / L.n), x1 = Math.round((i + 1) * W / L.n); out.push({ x: W - x1, y: 0, w: x1 - x0, h: H }); } // part 1 on the right (RTL)
-    }
-    return out;
+  // ---------- icons: Lucide SVG → Image (cached per colour) ----------
+  const imgCache = {};
+  function iconImg(key, color) {
+    const id = key + color;
+    if (imgCache[id]) return imgCache[id];
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + ICON[key].inner + '</svg>';
+    const im = new Image(); im.onload = () => draw(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    return (imgCache[id] = im);
   }
-
-  function fitFont(ctx, text, maxW, maxH, weight) {
-    let size = Math.floor(maxH);
-    const lines = text.split('\n');
-    while (size > 8) {
-      ctx.font = weight + ' ' + size + 'px Heebo, Arial, sans-serif';
-      const wide = Math.max(...lines.map(l => ctx.measureText(l).width));
-      if (wide <= maxW && size * 1.05 * lines.length <= maxH) break;
-      size--;
-    }
-    return size;
-  }
-
-  function drawIcon(ctx, key, cx, cy, size, color) {
-    if (!ICONS[key]) return;
-    ctx.save();
-    ctx.translate(cx - size / 2, cy - size / 2);
-    ctx.scale(size / 24, size / 24);
-    ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.stroke(new Path2D(ICONS[key]));
+  function drawIcon(ctx, key, cx, cy, size, color, frame) {
+    if (!ICON[key]) return;
+    let inner = size;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, size * 0.07); ctx.lineJoin = 'round';
+    if (frame === 'diamond') { const h = size / 2; ctx.beginPath(); ctx.moveTo(cx, cy - h); ctx.lineTo(cx + h, cy); ctx.lineTo(cx, cy + h); ctx.lineTo(cx - h, cy); ctx.closePath(); ctx.stroke(); inner = size * 0.5; }
+    else if (frame === 'circle') { ctx.beginPath(); ctx.arc(cx, cy, size / 2 - ctx.lineWidth / 2, 0, Math.PI * 2); ctx.stroke(); inner = size * 0.62; }
+    else if (frame === 'square') { const s = size - ctx.lineWidth; ctx.beginPath(); ctx.roundRect(cx - s / 2, cy - s / 2, s, s, size * 0.12); ctx.stroke(); inner = size * 0.64; }
     ctx.restore();
+    const im = iconImg(key, color);
+    if (im.complete && im.naturalWidth) ctx.drawImage(im, cx - inner / 2, cy - inner / 2, inner, inner);
   }
 
   function drawQr(ctx, text, x, y, size, fg) {
@@ -2568,139 +2592,158 @@ var qrcode = function() {
       const n = q.getModuleCount(), m = Math.floor(size / n), off = Math.floor((size - m * n) / 2);
       ctx.fillStyle = fg;
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(x + off + c * m, y + off + r * m, m, m);
-    } catch (e) { /* text too long for QR: leave empty */ }
+    } catch (e) { /* text too long for a QR code: leave it empty */ }
   }
 
-  function drawPart(ctx, p, r, idx, forPrint) {
-    const pad = 8, fg = p.invert ? '#fff' : '#000';
+  const FONT = (w, s) => w + ' ' + s + 'px Heebo, Arial, sans-serif';
+  function fitFont(ctx, text, maxW, maxH, weight) {
+    const lines = text.split('\n');
+    let size = Math.floor(maxH / (lines.length * 1.05));
+    while (size > 7) {
+      ctx.font = FONT(weight, size);
+      if (Math.max(...lines.map(l => ctx.measureText(l).width)) <= maxW) break;
+      size--;
+    }
+    return size;
+  }
+
+  function drawText(ctx, p, n, x, y, w, h) {
+    const title = fill(p.title, n), sub = fill(p.sub, n), k = p.textScale / 100;
+    if (!title && !sub) return;
+    const cx = p.align === 'start' ? x + w : x + w / 2;
+    ctx.textAlign = p.align === 'start' ? 'right' : 'center';
+    const th = title ? (sub ? h * 0.64 : h) : 0;
+    if (title) {
+      const ts = fitFont(ctx, title, w, th * k, 900);
+      ctx.font = FONT(900, ts);
+      const lines = title.split('\n'), lh = ts * 1.05;
+      const y0 = y + th / 2 - (lines.length - 1) * lh / 2;
+      lines.forEach((l, i) => ctx.fillText(l, cx, y0 + i * lh));
+    }
+    if (sub) {
+      const sh = title ? h - th : h;
+      const ss = fitFont(ctx, sub, w, Math.min(sh * 0.92, title ? 999 : h * k), 700);
+      ctx.font = FONT(700, ss); ctx.fillText(sub, cx, y + th + sh / 2);
+    }
+  }
+
+  function drawPart(ctx, p, r, n) {
+    const fg = p.invert ? '#fff' : '#000';
     if (p.invert) { ctx.fillStyle = '#000'; ctx.fillRect(r.x + 3, r.y + 3, r.w - 6, r.h - 6); }
+    const pad = Math.max(4, Math.min(10, Math.min(r.w, r.h) * 0.06));
     const ix = r.x + pad, iy = r.y + pad, iw = r.w - 2 * pad, ih = r.h - 2 * pad;
-    const title = fill(p.title), sub = fill(p.sub);
-    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-    const horizontal = r.w >= r.h * 1.5; // wide part: icon/QR beside the text
-    if (horizontal) {
-      let tx = ix, tw = iw;
-      const side = ih;
-      if (p.type === 'qr') { drawQr(ctx, fill(p.qr), ix + iw - side, iy, side, fg); tw = iw - side - pad; }
-      else if (p.icon !== 'none') { drawIcon(ctx, p.icon, ix + iw - side * 0.4, iy + ih / 2, side * 0.7, fg); tw = iw - side * 0.85; }
-      const cx = tx + tw / 2;
-      const th = sub ? ih * 0.62 : ih;
-      const ts = fitFont(ctx, title || ' ', tw, th, 900);
-      ctx.font = '900 ' + ts + 'px Heebo, Arial, sans-serif';
-      const lines = (title || '').split('\n');
-      const ty0 = iy + (sub ? th / 2 : ih / 2) - (lines.length - 1) * ts * 0.52;
-      lines.forEach((l, i) => ctx.fillText(l, cx, ty0 + i * ts * 1.04));
-      if (sub) { const ss = fitFont(ctx, sub, tw, ih * 0.3, 700); ctx.font = '700 ' + ss + 'px Heebo, Arial, sans-serif'; ctx.fillText(sub, cx, iy + ih * 0.82); }
+    ctx.fillStyle = fg; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+    const hasGfx = p.type === 'qr' || (p.icon !== 'none' && p.iconPos !== 'none');
+    const side = p.iconPos === 'side' || (p.iconPos === 'auto' && r.w >= r.h * 1.5);
+    if (!hasGfx) { drawText(ctx, p, n, ix, iy, iw, ih); return; }
+    const hasText = !!(p.title || p.sub);
+    if (side) {
+      const g = Math.min(ih, iw * 0.45) * (p.type === 'qr' ? 1 : Math.min(1, p.iconScale / 100));
+      if (p.type === 'qr') drawQr(ctx, fill(p.qr, n), ix + iw - g, iy + (ih - g) / 2, g, fg);
+      else drawIcon(ctx, p.icon, ix + iw - g / 2, iy + ih / 2, g, fg, p.frame);
+      if (hasText) drawText(ctx, p, n, ix, iy, iw - g - pad, ih);
     } else {
-      let top = iy;
-      if (p.type === 'qr') { const side = Math.min(iw, ih * (sub || title ? 0.62 : 1)); drawQr(ctx, fill(p.qr), ix + (iw - side) / 2, iy, side, fg); top = iy + side + 4; }
-      else if (p.icon !== 'none') { const s = Math.min(iw, ih) * 0.36; drawIcon(ctx, p.icon, ix + iw / 2, iy + s / 2 + 2, s, fg); top = iy + s + 8; }
-      const rest = iy + ih - top;
-      const th = sub ? rest * 0.66 : rest;
-      if (title) {
-        const ts = fitFont(ctx, title, iw, Math.min(th, iw * 0.9), 900);
-        ctx.font = '900 ' + ts + 'px Heebo, Arial, sans-serif';
-        const lines = title.split('\n');
-        const ty0 = top + th / 2 - (lines.length - 1) * ts * 0.52;
-        lines.forEach((l, i) => ctx.fillText(l, ix + iw / 2, ty0 + i * ts * 1.04));
-      }
-      if (sub) { const ss = fitFont(ctx, sub, iw, Math.min(rest * 0.3, 30), 700); ctx.font = '700 ' + ss + 'px Heebo, Arial, sans-serif'; ctx.fillText(sub, ix + iw / 2, top + th + (rest - th) / 2); }
-    }
-    if (!forPrint && idx === sel && LAYOUTS[S.layout].n > 1) {
-      ctx.strokeStyle = '#1F6F5C'; ctx.lineWidth = 4; ctx.setLineDash([]); ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+      const base = p.type === 'qr' ? Math.min(iw, ih * (hasText ? 0.66 : 1)) : Math.min(iw, ih) * (hasText ? 0.42 : 0.9) * p.iconScale / 100;
+      const g = Math.min(base, iw, ih * (hasText ? 0.75 : 1));
+      if (p.type === 'qr') drawQr(ctx, fill(p.qr, n), ix + (iw - g) / 2, iy, g, fg);
+      else drawIcon(ctx, p.icon, ix + iw / 2, iy + g / 2, g, fg, p.frame);
+      if (hasText) drawText(ctx, p, n, ix, iy + g + pad * 0.6, iw, ih - g - pad * 0.6);
     }
   }
 
-  function render(ctx, forPrint) {
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    const rs = rects();
-    rs.forEach((r, i) => drawPart(ctx, S.parts[i], r, i, forPrint));
+  function render(ctx, page, forPrint) {
+    const rs = rects(S.layout, S.ratio), base = nStart() + page * rs.length;
+    ctx.setLineDash([]); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    rs.forEach((r, i) => drawPart(ctx, S.parts[i], r, base + i));
     ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
     if (S.cut && rs.length > 1) {
-      ctx.setLineDash([6, 5]);
-      for (let i = 1; i < rs.length; i++) {
-        ctx.beginPath();
-        if (S.layout === 'rows') { ctx.moveTo(0, rs[i].y); ctx.lineTo(W, rs[i].y); }
-        else { const x = rs[i].x + rs[i].w; ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-        ctx.stroke();
-      }
-      ctx.setLineDash([]);
+      ctx.setLineDash([6, 5]); ctx.beginPath();
+      rs.forEach(r => { if (r.x + r.w < W) { ctx.moveTo(r.x + r.w, r.y); ctx.lineTo(r.x + r.w, r.y + r.h); } if (r.y > 0) { ctx.moveTo(r.x, r.y); ctx.lineTo(r.x + r.w, r.y); } });
+      ctx.stroke(); ctx.setLineDash([]);
     }
     if (S.border) { ctx.lineWidth = 3; ctx.strokeRect(1.5, 1.5, W - 3, H - 3); }
+    if (!forPrint && rs.length > 1) { const r = rs[sel]; ctx.strokeStyle = '#1F6F5C'; ctx.lineWidth = 4; ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4); }
   }
+  const draw = () => render($('preview').getContext('2d'), 0, false);
 
-  function printCanvas() {
+  function printCanvas(page) {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const ctx = c.getContext('2d');
-    render(ctx, true);
+    const ctx = c.getContext('2d'); render(ctx, page, true);
     const img = ctx.getImageData(0, 0, W, H), d = img.data; // hard black/white: the printer prints any non-white pixel
     for (let i = 0; i < d.length; i += 4) { const v = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) < 140 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
-    ctx.putImageData(img, 0, 0);
-    return c;
+    ctx.putImageData(img, 0, 0); return c;
   }
 
+  // ---------- UI ----------
+  const btn = (txt, on, cls) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = on; if (cls) b.className = cls; return b; };
+  const cur = () => S.parts[sel];
+  function set(o) { Object.assign(cur(), o); refresh(); }
+
   function refresh() {
-    render($('preview').getContext('2d'), false);
     const n = LAYOUTS[S.layout].n; if (sel >= n) sel = 0;
-    const p = S.parts[sel];
-    $('partTabs').innerHTML = '';
-    if (n > 1) for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.textContent = 'חלק ' + (i + 1); if (i === sel) b.className = 'sel'; b.onclick = () => { sel = i; refresh(); }; $('partTabs').appendChild(b); }
+    const p = cur();
+    $('partTabs').replaceChildren(...(n > 1 ? Array.from({ length: n }, (_, i) => btn('חלק ' + (i + 1), () => { sel = i; refresh(); }, i === sel ? 'sel' : '')) : []));
     $('title').value = p.title; $('sub').value = p.sub; $('qr').value = p.qr; $('invert').checked = p.invert;
     $('typeText').className = p.type === 'text' ? 'sel' : ''; $('typeQr').className = p.type === 'qr' ? 'sel' : '';
-    $('qrWrap').hidden = p.type !== 'qr'; $('iconWrap').hidden = p.type === 'qr';
+    $('qrWrap').hidden = p.type !== 'qr'; $('iconCard').hidden = p.type === 'qr';
+    $('textScale').value = p.textScale; $('iconScale').value = p.iconScale;
+    [...$('aligns').children].forEach(b => b.className = b.dataset.v === p.align ? 'sel' : '');
+    [...$('iconPos').children].forEach(b => b.className = b.dataset.v === p.iconPos ? 'sel' : '');
+    [...$('frames').children].forEach(b => b.className = b.dataset.v === p.frame ? 'sel' : '');
     [...$('icons').children].forEach(b => b.className = b.dataset.k === p.icon ? 'sel' : '');
+    $('noIcon').className = p.icon === 'none' ? 'sel' : '';
     [...$('layouts').children].forEach(b => b.className = b.dataset.k === S.layout ? 'sel' : '');
+    $('ratioWrap').hidden = !['two', 'rows', 'big2'].includes(S.layout); $('ratio').value = S.ratio;
     $('cut').checked = S.cut; $('border').checked = S.border;
+    draw();
+  }
+
+  function buildIcons() {
+    const q = $('iconSearch').value.trim().toLowerCase();
+    const list = ICONS.filter(([k, g, kw]) => q ? (k + ' ' + kw).toLowerCase().includes(q) : g === iconGroup);
+    $('icons').replaceChildren(...list.map(([k]) => {
+      const b = document.createElement('button'); b.dataset.k = k; b.setAttribute('aria-label', ICON[k].kw.split(' ')[0]); b.title = ICON[k].kw;
+      const im = document.createElement('img'); im.alt = ''; im.src = iconImg(k, '#1A1A1A').src; b.appendChild(im);
+      b.onclick = () => set({ icon: k, iconPos: cur().iconPos === 'none' ? 'auto' : cur().iconPos }); return b;
+    }));
+    [...$('iconGroups').children].forEach(b => b.className = !q && b.textContent === iconGroup ? 'sel' : '');
+    refresh();
   }
 
   function buildStatic() {
     for (const k of Object.keys(LAYOUTS)) {
       const b = document.createElement('button'); b.dataset.k = k;
-      const n = LAYOUTS[k].n;
-      b.innerHTML = '<span class="lay' + (k === 'rows' ? ' rows' : '') + '">' + '<i></i>'.repeat(n) + '</span>' + LAYOUTS[k].label;
-      b.onclick = () => { S.layout = k; refresh(); };
-      $('layouts').appendChild(b);
+      const c = document.createElement('canvas'); c.width = 80; c.height = 50; const x = c.getContext('2d');
+      x.strokeStyle = '#1A1A1A'; x.lineWidth = 3; x.strokeRect(2, 2, 76, 46); x.lineWidth = 2; x.setLineDash([4, 3]); x.beginPath();
+      rects(k, 50).forEach(r => { const sx = 76 / W, sy = 46 / H; if (r.x + r.w < W) { x.moveTo(2 + (r.x + r.w) * sx, 2 + r.y * sy); x.lineTo(2 + (r.x + r.w) * sx, 2 + (r.y + r.h) * sy); } if (r.y > 0) { x.moveTo(2 + r.x * sx, 2 + r.y * sy); x.lineTo(2 + (r.x + r.w) * sx, 2 + r.y * sy); } });
+      x.stroke(); b.append(c, document.createTextNode(LAYOUTS[k].label));
+      b.onclick = () => { S.layout = k; refresh(); }; $('layouts').appendChild(b);
     }
-    for (const k of ICON_KEYS) {
-      const b = document.createElement('button'); b.dataset.k = k; b.setAttribute('aria-label', k);
-      if (k === 'none') b.textContent = 'ללא';
-      else { const c = document.createElement('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), k, 24, 24, 40, '#1A1A1A'); b.appendChild(c); }
-      b.onclick = () => { S.parts[sel].icon = k; refresh(); };
-      $('icons').appendChild(b);
-    }
-    let cat = Object.keys(TEMPLATES)[0];
-    const showCat = () => {
-      [...$('cats').children].forEach(b => b.className = b.textContent === cat ? 'sel' : '');
-      $('tpls').innerHTML = '';
-      TEMPLATES[cat].forEach(t => {
-        const b = document.createElement('button'); b.textContent = t.name;
-        b.onclick = () => { const parts = JSON.parse(JSON.stringify(t.parts)); while (parts.length < 3) parts.push(P('', '', 'none')); S = { layout: t.layout, parts, cut: true, border: false }; sel = 0; refresh(); };
-        $('tpls').appendChild(b);
-      });
-    };
-    Object.keys(TEMPLATES).forEach(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => { cat = c; showCat(); }; $('cats').appendChild(b); });
-    showCat();
+    BATT.forEach(t => $('batt').appendChild(btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $('battNote').textContent = t.note; refresh(); })));
+    STYLES.forEach(st => $('styles').appendChild(btn(st.name, () => set(Object.assign({}, st.p, { title: cur().title || st.p.title || '', sub: st.p.sub !== undefined && !cur().sub ? st.p.sub : cur().sub })))));
+    GROUPS.forEach(g => $('iconGroups').appendChild(btn(g, () => { iconGroup = g; $('iconSearch').value = ''; buildIcons(); })));
+    [['center', 'מרכז'], ['start', 'לימין']].forEach(([v, t]) => { const b = btn(t, () => set({ align: v })); b.dataset.v = v; $('aligns').appendChild(b); });
+    [['auto', 'אוטומטי'], ['top', 'למעלה'], ['side', 'בצד'], ['none', 'ללא']].forEach(([v, t]) => { const b = btn(t, () => set({ iconPos: v })); b.dataset.v = v; $('iconPos').appendChild(b); });
+    [['none', 'ללא'], ['diamond', 'מעוין (אזהרה)'], ['circle', 'עיגול'], ['square', 'ריבוע']].forEach(([v, t]) => { const b = btn(t, () => set({ frame: v })); b.dataset.v = v; $('frames').appendChild(b); });
   }
 
   function renderSaved() {
-    const list = store.get(); $('savedList').innerHTML = '';
-    if (!list.length) { $('savedList').innerHTML = '<p class="hint">עוד לא נשמר כלום. עיצובים נשמרים רק בדפדפן הזה.</p>'; return; }
-    list.forEach((it, i) => {
+    const list = store.get();
+    if (!list.length) { $('savedList').innerHTML = '<p class="sub">עוד לא נשמר כלום. עיצובים נשמרים רק בדפדפן הזה.</p>'; return; }
+    $('savedList').replaceChildren(...list.map((it, i) => {
       const row = document.createElement('div'); row.className = 'row';
-      const open = document.createElement('button'); open.className = 'grow'; open.textContent = it.name; open.onclick = () => { S = JSON.parse(JSON.stringify(it.s)); sel = 0; refresh(); };
-      const del = document.createElement('button'); del.textContent = 'מחק'; del.onclick = () => { const l = store.get(); l.splice(i, 1); store.set(l); renderSaved(); };
-      row.append(open, del); $('savedList').appendChild(row);
-    });
+      const open = btn(it.name, () => { S = norm(JSON.parse(JSON.stringify(it.s))); sel = 0; refresh(); }); open.style.flex = '1'; open.style.textAlign = 'start';
+      row.append(open, btn('מחק', () => { const l = store.get(); l.splice(i, 1); store.set(l); renderSaved(); })); return row;
+    }));
   }
 
-  const status = (t, bad) => { $('status').textContent = t; $('status').className = bad ? 'err' : ''; };
+  const status = (t, bad) => { $('status').textContent = t; $('status').className = 'sub' + (bad ? ' err' : ''); };
 
   async function connect(kind) {
     const lib = window.niimbluelib;
     try {
       if (client) { try { await client.disconnect(); } catch (e) {} }
-      if (kind === 'ble' && !lib.NiimbotBluetoothClient.isAvailable()) throw new Error('הדפדפן הזה לא תומך ב-Bluetooth. השתמש ב-Chrome (מחשב או אנדרואיד).');
+      if (kind === 'ble' && !lib.NiimbotBluetoothClient.isAvailable()) throw new Error('הדפדפן הזה לא תומך ב-Bluetooth. השתמש ב-Chrome (מחשב או אנדרואיד) בכתובת https.');
       if (kind === 'usb' && !lib.NiimbotSerialClient.isAvailable()) throw new Error('הדפדפן הזה לא תומך ב-USB. השתמש ב-Chrome או Edge במחשב.');
       client = kind === 'ble' ? new lib.NiimbotBluetoothClient() : new lib.NiimbotSerialClient();
       client.on('disconnect', () => { $('dot').className = 'dot'; status('המדפסת התנתקה'); });
@@ -2715,33 +2758,38 @@ var qrcode = function() {
     const lib = window.niimbluelib;
     if (!client || !client.isConnected()) { status('קודם להתחבר: Bluetooth או USB', true); return; }
     const qty = Math.max(1, Math.min(50, parseInt($('qty').value, 10) || 1));
-    const density = Number($('density').value);
-    const pageColor = lib.PageColorType.SingleColor;
-    const encoded = lib.ImageEncoder.encodeCanvas(printCanvas(), pageColor, 'top');
+    const density = Number($('density').value), pageColor = lib.PageColorType.SingleColor, numbered = usesN();
     const task = client.protocol.newPrintTask(client.getPrintTaskType() || 'B1', { totalPages: qty, statusPollIntervalMs: 100, statusTimeoutMs: 8000, pageColor, density });
     $('printBtn').disabled = true; status('מדפיס…');
     try {
       await task.printInit();
-      await task.printPage(encoded, qty);
+      if (numbered) { for (let pg = 0; pg < qty; pg++) await task.printPage(lib.ImageEncoder.encodeCanvas(printCanvas(pg), pageColor, 'top'), 1); }
+      else await task.printPage(lib.ImageEncoder.encodeCanvas(printCanvas(0), pageColor, 'top'), qty);
       await task.waitForFinished();
-      status('הודפס ✓');
+      if (numbered) $('nStart').value = nStart() + qty * LAYOUTS[S.layout].n; // next run continues the numbering
+      status('הודפס ✓'); draw();
     } catch (e) { status('שגיאת הדפסה: ' + (e.message || e), true); }
     finally { try { await task.printEnd(); } catch (e) {} $('printBtn').disabled = false; }
   }
 
-  const cur = () => S.parts[sel];
-  $('title').oninput = (e) => { cur().title = e.target.value; render($('preview').getContext('2d'), false); };
-  $('sub').oninput = (e) => { cur().sub = e.target.value; render($('preview').getContext('2d'), false); };
-  $('qr').oninput = (e) => { cur().qr = e.target.value; render($('preview').getContext('2d'), false); };
-  $('invert').onchange = (e) => { cur().invert = e.target.checked; refresh(); };
-  $('typeText').onclick = () => { cur().type = 'text'; refresh(); };
-  $('typeQr').onclick = () => { cur().type = 'qr'; refresh(); };
+  $('title').oninput = (e) => { cur().title = e.target.value; draw(); };
+  $('sub').oninput = (e) => { cur().sub = e.target.value; draw(); };
+  $('qr').oninput = (e) => { cur().qr = e.target.value; draw(); };
+  $('invert').onchange = (e) => set({ invert: e.target.checked });
+  $('typeText').onclick = () => set({ type: 'text' });
+  $('typeQr').onclick = () => set({ type: 'qr' });
+  $('textScale').oninput = (e) => set({ textScale: Number(e.target.value) });
+  $('iconScale').oninput = (e) => set({ iconScale: Number(e.target.value) });
+  $('noIcon').onclick = () => set({ icon: 'none' });
+  $('iconSearch').oninput = buildIcons;
+  $('ratio').oninput = (e) => { S.ratio = Number(e.target.value); refresh(); };
   $('cut').onchange = (e) => { S.cut = e.target.checked; refresh(); };
   $('border').onchange = (e) => { S.border = e.target.checked; refresh(); };
+  $('nStart').oninput = draw;
   $('btBle').onclick = () => connect('ble');
   $('btUsb').onclick = () => connect('usb');
-  $('printBtn').onclick = doPrint;
   $('btHelp').onclick = () => { $('guide').open = true; $('guide').scrollIntoView({ behavior: 'smooth' }); };
+  $('printBtn').onclick = doPrint;
   $('saveBtn').onclick = () => {
     const name = $('saveName').value.trim() || ('מדבקה ' + today());
     const l = store.get(); l.unshift({ name, s: JSON.parse(JSON.stringify(S)) });
@@ -2749,12 +2797,13 @@ var qrcode = function() {
   };
   $('preview').onclick = (e) => {
     const b = e.target.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height;
-    rects().forEach((r, i) => { if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) sel = i; });
+    rects(S.layout, S.ratio).forEach((r, i) => { if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) sel = i; });
     refresh();
   };
 
-  buildStatic(); renderSaved(); refresh();
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('900 40px Heebo'), document.fonts.load('700 20px Heebo')]).then(refresh).catch(() => {});
+  buildStatic(); renderSaved(); buildIcons();
+  ICONS.forEach(([k]) => { iconImg(k, '#000'); iconImg(k, '#fff'); }); // preload for printing
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('900 40px Heebo'), document.fonts.load('700 20px Heebo')]).then(draw).catch(() => {});
 })();
 </script>
 </body>
