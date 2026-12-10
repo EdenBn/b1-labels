@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless smoke test: loads index.html, clicks every layout, battery preset and part style,
+"""Headless smoke test: loads index.html, clicks every layout, battery preset, template and part style,
 searches icons; fails on JS errors. Screenshots go to tools/out/.
 Needs: pip install playwright && playwright install chromium"""
 import asyncio, pathlib, sys
@@ -25,6 +25,8 @@ async def main():
             await btn.click(); await snap(f"layout{i}")
         for i, btn in enumerate(await pg.locator("#batt button").all()):
             await btn.click(); await snap(f"batt{i}")
+        for i, btn in enumerate(await pg.locator("#tmpl button").all()):
+            await btn.click(); await snap(f"tmpl{i}")
         await pg.locator("#layouts button").first.click()
         for i, btn in enumerate(await pg.locator("#styles button").all()):
             await btn.click(); await snap(f"style{i}")

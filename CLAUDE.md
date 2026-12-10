@@ -57,12 +57,17 @@ GitHub Pages serves `index.html` from the repo root, branch `main`. Web Bluetoot
   `STYLES`: generic per-part quick styles (text, icon+text, warning diamond, inverted danger, date, QR).
 - The user asked for generic customisation over specific templates – keep presets few and generic
   (battery sizes are the exception).
+- `TMPL` ("תבניות" card, picked by Eden 2026-12-10): 10 generic starting points – cable flag (two/50, no cut lines),
+  opened-on {date} (rows3), name + phone (rows3, flow row), warning ×2 (two, diamond), WiFi QR (one), drawers (quad),
+  charger/PSU (big2), contents + date (rows), "if found" QR tel: + text (two/45), location A{n} (quad).
+  Both preset lists go through `presets()`; `iso()` keeps number runs LTR in the Hebrew notes.
 - Saved designs: `localStorage` key `b1labels` (per browser, wrapped in try/catch). Keep this key/format
   compatible when changing the data model.
 
 ## Status (2026-12-10)
 - v2 (2026-12-10): generic styles, 74 icons with search + frames, 8 layouts, FPV battery presets, numbering.
 - v2.1 (2026-12-10): half-label battery presets (24×30, 48×15), text flow "row", multi-line secondary line.
+- v2.2 (2026-12-10): "תבניות" – 10 generic templates.
 - Smoke-tested in headless Chromium (all layouts/presets/styles, no errors). Live: https://edenbn.github.io/b1-labels/
 - **Not yet tested on the real printer.** First real print = the real test (alignment, density, gap detection).
 

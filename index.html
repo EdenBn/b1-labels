@@ -85,6 +85,12 @@
   </section>
 
   <section class="card">
+    <h2>תבניות</h2>
+    <div class="chips" id="tmpl"></div>
+    <p class="sub" id="tmplNote">נקודת התחלה: בוחרים תבנית ומשנים טקסט, אייקון וחלוקה כרגיל.</p>
+  </section>
+
+  <section class="card">
     <div class="row"><h2 class="grow">עריכת חלק</h2><div class="opts" id="partTabs"></div></div>
     <div class="chips" id="styles"></div>
     <div class="opts">
@@ -163,6 +169,20 @@
       <tr><td><bdi>6S 1100–1500</bdi></td><td><bdi>73–79 × 34–39.5</bdi> (צד: <bdi>33–54</bdi>)</td><td>שלמה, או ½ · <bdi>24×30</bdi></td></tr>
     </table>
     <p class="sub">פאה = אורך × רוחב (הפאה הרחבה); "צד" = העובי, הגובה של הפאה הצדדית. מידות לפי היצרנים והחנויות: BetaFPV LAVA, CNHL (MiniStar, Black Series), Tattu (R-Line), GNB/Gaoneng, Auline – דפי מוצר ב-getfpv.com, racedayquads.com, pyrodrone.com ו-chinahobbyline.com (דצמבר 2026). בין רשימות יש הבדלים של <bdi>1–5</bdi> מ"מ, ו-Tattu משנה מידות בין גרסאות – כדאי למדוד את הסוללה שלך לפני הדפסה גדולה.</p>
+    <h3>תבניות</h3>
+    <p>נקודת התחלה לשימושים נפוצים – אחרי הבחירה הכול נערך כרגיל:</p>
+    <ul>
+      <li><b>דגל לכבל</b> – אותו טקסט פעמיים; עוטפים את הכבל באמצע ומדביקים את החצאים זה לזה.</li>
+      <li><b>נפתח ב-</b> – 3 פסים עם התאריך של היום, למזון ותרופות.</li>
+      <li><b>שם + טלפון</b> – 3 פסים לחפצים של הילדים.</li>
+      <li><b>אזהרה</b> – 2 אזהרות עם מעוין.</li>
+      <li><b>WiFi QR</b> – סורקים ומתחברים; שם הרשת והסיסמה גם בטקסט.</li>
+      <li><b>מגירות</b> – 4 תוויות קטנות עם אייקון.</li>
+      <li><b>מטען / ספק</b> – מתח גדול, זרם וחיבור, כדי לא לחבר ספק לא נכון.</li>
+      <li><b>תכולה + תאריך</b> – 2 פסים לקופסאות במקפיא ובמחסן.</li>
+      <li><b>אם נמצא</b> – QR שמחייג אליכם + הטלפון בטקסט.</li>
+      <li><b>מיקום A1, A2…</b> – 4 תוויות ממוספרות למדפים וארגזים.</li>
+    </ul>
     <h3>הדפסה וחיתוך</h3>
     <ul>
       <li>כהות 3 בדרך כלל; אם חיוור – <bdi>4.</bdi> עד 50 עותקים.</li>
@@ -2553,6 +2573,20 @@ var qrcode = function() {
     { name: '4S–6S · 5"', note: '4S/6S 1300–1500 (פאה רחבה ≈72–79×34–39.5): מדבקה שלמה 48×30 על הפאה העליונה.', s: { layout: 'big2', ratio: 60, parts: [B('#{n}', '', { iconPos: 'none', textScale: 100 }), P({ title: '6S 1300', icon: 'battery', iconPos: 'top' }), P({ title: '{date}', icon: 'calendar', iconPos: 'top' })] } }
   ];
 
+  // generic templates (a starting point: every text, icon and layout stays editable)
+  const TMPL = [
+    { name: 'דגל לכבל', note: 'אותו טקסט פעמיים. עוטפים את הכבל באמצע המדבקה ומדביקים את שני החצאים זה לזה – דגל שקריא משני הצדדים. בלי קווי חיתוך.', s: { layout: 'two', ratio: 50, cut: false, parts: [P({ title: 'מטען', sub: 'USB-C', icon: 'cable', iconPos: 'top' }), P({ title: 'מטען', sub: 'USB-C', icon: 'cable', iconPos: 'top' })] } },
+    { name: 'נפתח ב-', note: '3 פסים של 48×10 מ"מ: למזון, תרופות, רטבים. התאריך מתעדכן לבד ליום ההדפסה.', s: { layout: 'rows3', parts: [0, 1, 2].map(() => P({ title: 'נפתח {date}', icon: 'calendar', iconPos: 'side' })) } },
+    { name: 'שם + טלפון', note: '3 פסים של 48×10 מ"מ: לבקבוק, קלמר, קופסת אוכל, בגדים. מחליפים לשם ולטלפון שלכם.', s: { layout: 'rows3', parts: [0, 1, 2].map(() => P({ title: 'שם הילד', sub: '050-0000000', flow: 'row' })) } },
+    { name: 'אזהרה', note: '2 אזהרות של 24×30 עם מעוין. מחליפים טקסט ואייקון (חם, מתח, רעיל, לא לגעת).', s: { layout: 'two', ratio: 50, parts: [P({ title: 'זהירות\nחם', icon: 'flame', frame: 'diamond', iconPos: 'top' }), P({ title: 'מתח\nגבוה', icon: 'zap', frame: 'diamond', iconPos: 'top' })] } },
+    { name: 'WiFi QR', note: 'סורקים עם המצלמה ומתחברים. בתוכן ה-QR: S = שם הרשת, P = הסיסמה, T = WPA (או nopass לרשת פתוחה). בטקסט ליד: שם הרשת ומתחת הסיסמה.', s: { layout: 'one', parts: [P({ type: 'qr', qr: 'WIFI:T:WPA;S:MyNetwork;P:password;;', title: 'MyNetwork\npassword' })] } },
+    { name: 'מגירות', note: '4 תוויות של 24×15 מ"מ: למגירות, קופסאות רכיבים, צנצנות.', s: { layout: 'quad', parts: [P({ title: 'ברגים', icon: 'wrench' }), P({ title: 'כבלים', icon: 'cable' }), P({ title: 'סוללות', icon: 'battery' }), P({ title: 'שונות', icon: 'box' })] } },
+    { name: 'מטען / ספק', note: 'מתח גדול, זרם וחיבור בצד – כדי לא לחבר ספק לא נכון. "+ במרכז" = הקוטביות של שקע ה-DC.', s: { layout: 'big2', ratio: 55, parts: [P({ title: '12V', icon: 'zap', iconPos: 'top' }), P({ title: '2A', iconPos: 'none' }), P({ title: '5.5 מ"מ', sub: '+ במרכז' })] } },
+    { name: 'תכולה + תאריך', note: '2 פסים של 48×15 מ"מ: לקופסאות במקפיא ובמחסן – מה בפנים ומתי.', s: { layout: 'rows', ratio: 50, parts: [0, 1].map(() => P({ title: 'מרק עוף', sub: '{date}', icon: 'snowflake', iconPos: 'side', iconScale: 80 })) } },
+    { name: 'אם נמצא', note: 'QR שמחייג אליכם + טקסט. מחליפים את המספר גם ב-QR (tel:05…) וגם בטקסט.', s: { layout: 'two', ratio: 45, parts: [P({ type: 'qr', qr: 'tel:0500000000' }), P({ title: 'מצאת?\nתתקשר', sub: '050-0000000' })] } },
+    { name: 'מיקום A1, A2…', note: '4 תוויות של 24×15 עם מספר רץ: למדפים, ארגזים, תאים. משנים את האות, וב"מספור מ-" ממשיכים מהמספר הבא.', s: { layout: 'quad', parts: [0, 1, 2, 3].map(() => P({ title: 'A{n}' })) } }
+  ];
+
   // generic per-part styles
   const STYLES = [
     { name: 'טקסט בלבד', p: { type: 'text', icon: 'none', frame: 'none', invert: false } },
@@ -2746,7 +2780,8 @@ var qrcode = function() {
       x.stroke(); b.append(c, document.createTextNode(LAYOUTS[k].label));
       b.onclick = () => { S.layout = k; refresh(); }; $('layouts').appendChild(b);
     }
-    BATT.forEach(t => { const b = btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $('battNote').textContent = iso(t.note); refresh(); }); b.dir = 'auto'; $('batt').appendChild(b); });
+    const presets = (list, chips, note) => list.forEach(t => { const b = btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $(note).textContent = iso(t.note); refresh(); }); b.dir = 'auto'; $(chips).appendChild(b); });
+    presets(BATT, 'batt', 'battNote'); presets(TMPL, 'tmpl', 'tmplNote');
     STYLES.forEach(st => $('styles').appendChild(btn(st.name, () => set(Object.assign({}, st.p, { title: cur().title || st.p.title || '', sub: st.p.sub !== undefined && !cur().sub ? st.p.sub : cur().sub })))));
     GROUPS.forEach(g => $('iconGroups').appendChild(btn(g, () => { iconGroup = g; $('iconSearch').value = ''; buildIcons(); })));
     [['center', 'מרכז'], ['start', 'לימין']].forEach(([v, t]) => { const b = btn(t, () => set({ align: v })); b.dataset.v = v; $('aligns').appendChild(b); });

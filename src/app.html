@@ -85,6 +85,12 @@
   </section>
 
   <section class="card">
+    <h2>תבניות</h2>
+    <div class="chips" id="tmpl"></div>
+    <p class="sub" id="tmplNote">נקודת התחלה: בוחרים תבנית ומשנים טקסט, אייקון וחלוקה כרגיל.</p>
+  </section>
+
+  <section class="card">
     <div class="row"><h2 class="grow">עריכת חלק</h2><div class="opts" id="partTabs"></div></div>
     <div class="chips" id="styles"></div>
     <div class="opts">
@@ -191,6 +197,20 @@
     { name: '½ · 24×30 · 3S–6S 650–1500', note: 'חצי מדבקה לכל סוללה (מדבקה אחת = 2 סוללות). לפאה הרחבה של 3S 650–850, 4S 650–1500, 6S 650–1500 (רוחב 30–39.5 מ"מ). לא מתאים ל-3S 450 ארוכה (16–18 מ"מ). התאריך בשורה נפרדת – מוחקים אותה אם לא צריך.', s: { layout: 'two', ratio: 50, parts: [HALF('4S 1300', 'stack'), HALF('4S 1300', 'stack')] } },
     { name: '½ · 48×15 · צד הסוללה', note: 'חצי מדבקה לכל סוללה (מדבקה אחת = 2 סוללות). לפאה הצדדית של 3S–6S (עובי 16–54 מ"מ; ב-3S 650 דקה זה צמוד), או לפאה הרחבה של 3S 450 ארוכה (15.5–18 מ"מ). התאריך בשורה נפרדת – מוחקים אותה אם לא צריך.', s: { layout: 'rows', ratio: 50, parts: [HALF('6S 1300', 'row'), HALF('6S 1300', 'row')] } },
     { name: '4S–6S · 5"', note: '4S/6S 1300–1500 (פאה רחבה ≈72–79×34–39.5): מדבקה שלמה 48×30 על הפאה העליונה.', s: { layout: 'big2', ratio: 60, parts: [B('#{n}', '', { iconPos: 'none', textScale: 100 }), P({ title: '6S 1300', icon: 'battery', iconPos: 'top' }), P({ title: '{date}', icon: 'calendar', iconPos: 'top' })] } }
+  ];
+
+  // generic templates (a starting point: every text, icon and layout stays editable)
+  const TMPL = [
+    { name: 'דגל לכבל', note: 'אותו טקסט פעמיים. עוטפים את הכבל באמצע המדבקה ומדביקים את שני החצאים זה לזה – דגל שקריא משני הצדדים. בלי קווי חיתוך.', s: { layout: 'two', ratio: 50, cut: false, parts: [P({ title: 'מטען', sub: 'USB-C', icon: 'cable', iconPos: 'top' }), P({ title: 'מטען', sub: 'USB-C', icon: 'cable', iconPos: 'top' })] } },
+    { name: 'נפתח ב-', note: '3 פסים של 48×10 מ"מ: למזון, תרופות, רטבים. התאריך מתעדכן לבד ליום ההדפסה.', s: { layout: 'rows3', parts: [0, 1, 2].map(() => P({ title: 'נפתח {date}', icon: 'calendar', iconPos: 'side' })) } },
+    { name: 'שם + טלפון', note: '3 פסים של 48×10 מ"מ: לבקבוק, קלמר, קופסת אוכל, בגדים. מחליפים לשם ולטלפון שלכם.', s: { layout: 'rows3', parts: [0, 1, 2].map(() => P({ title: 'שם הילד', sub: '050-0000000', flow: 'row' })) } },
+    { name: 'אזהרה', note: '2 אזהרות של 24×30 עם מעוין. מחליפים טקסט ואייקון (חם, מתח, רעיל, לא לגעת).', s: { layout: 'two', ratio: 50, parts: [P({ title: 'זהירות\nחם', icon: 'flame', frame: 'diamond', iconPos: 'top' }), P({ title: 'מתח\nגבוה', icon: 'zap', frame: 'diamond', iconPos: 'top' })] } },
+    { name: 'WiFi QR', note: 'סורקים עם המצלמה ומתחברים. בתוכן ה-QR: S = שם הרשת, P = הסיסמה, T = WPA (או nopass לרשת פתוחה). בטקסט ליד: שם הרשת ומתחת הסיסמה.', s: { layout: 'one', parts: [P({ type: 'qr', qr: 'WIFI:T:WPA;S:MyNetwork;P:password;;', title: 'MyNetwork\npassword' })] } },
+    { name: 'מגירות', note: '4 תוויות של 24×15 מ"מ: למגירות, קופסאות רכיבים, צנצנות.', s: { layout: 'quad', parts: [P({ title: 'ברגים', icon: 'wrench' }), P({ title: 'כבלים', icon: 'cable' }), P({ title: 'סוללות', icon: 'battery' }), P({ title: 'שונות', icon: 'box' })] } },
+    { name: 'מטען / ספק', note: 'מתח גדול, זרם וחיבור בצד – כדי לא לחבר ספק לא נכון. "+ במרכז" = הקוטביות של שקע ה-DC.', s: { layout: 'big2', ratio: 55, parts: [P({ title: '12V', icon: 'zap', iconPos: 'top' }), P({ title: '2A', iconPos: 'none' }), P({ title: '5.5 מ"מ', sub: '+ במרכז' })] } },
+    { name: 'תכולה + תאריך', note: '2 פסים של 48×15 מ"מ: לקופסאות במקפיא ובמחסן – מה בפנים ומתי.', s: { layout: 'rows', ratio: 50, parts: [0, 1].map(() => P({ title: 'מרק עוף', sub: '{date}', icon: 'snowflake', iconPos: 'side', iconScale: 80 })) } },
+    { name: 'אם נמצא', note: 'QR שמחייג אליכם + טקסט. מחליפים את המספר גם ב-QR (tel:05…) וגם בטקסט.', s: { layout: 'two', ratio: 45, parts: [P({ type: 'qr', qr: 'tel:0500000000' }), P({ title: 'מצאת?\nתתקשר', sub: '050-0000000' })] } },
+    { name: 'מיקום A1, A2…', note: '4 תוויות של 24×15 עם מספר רץ: למדפים, ארגזים, תאים. משנים את האות, וב"מספור מ-" ממשיכים מהמספר הבא.', s: { layout: 'quad', parts: [0, 1, 2, 3].map(() => P({ title: 'A{n}' })) } }
   ];
 
   // generic per-part styles
@@ -386,7 +406,8 @@
       x.stroke(); b.append(c, document.createTextNode(LAYOUTS[k].label));
       b.onclick = () => { S.layout = k; refresh(); }; $('layouts').appendChild(b);
     }
-    BATT.forEach(t => { const b = btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $('battNote').textContent = iso(t.note); refresh(); }); b.dir = 'auto'; $('batt').appendChild(b); });
+    const presets = (list, chips, note) => list.forEach(t => { const b = btn(t.name, () => { S = norm(JSON.parse(JSON.stringify(t.s))); sel = 0; $(note).textContent = iso(t.note); refresh(); }); b.dir = 'auto'; $(chips).appendChild(b); });
+    presets(BATT, 'batt', 'battNote'); presets(TMPL, 'tmpl', 'tmplNote');
     STYLES.forEach(st => $('styles').appendChild(btn(st.name, () => set(Object.assign({}, st.p, { title: cur().title || st.p.title || '', sub: st.p.sub !== undefined && !cur().sub ? st.p.sub : cur().sub })))));
     GROUPS.forEach(g => $('iconGroups').appendChild(btn(g, () => { iconGroup = g; $('iconSearch').value = ''; buildIcons(); })));
     [['center', 'מרכז'], ['start', 'לימין']].forEach(([v, t]) => { const b = btn(t, () => set({ align: v })); b.dataset.v = v; $('aligns').appendChild(b); });
