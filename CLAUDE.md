@@ -71,6 +71,23 @@ GitHub Pages serves `index.html` from the repo root, branch `main`. Web Bluetoot
 - Smoke-tested in headless Chromium (all layouts/presets/styles, no errors). Live: https://edenbn.github.io/b1-labels/
 - **Not yet tested on the real printer.** First real print = the real test (alignment, density, gap detection).
 
+## Pick up here (handoff 2026-12-11)
+Last session ended with v2.2 pushed (8fa585b), PC and GitHub in sync, one folder only
+(`Documents\Eden - Main\Personal1-labels`; the old non-git folder went to the Recycle Bin).
+Next thing Eden does: the **first real print**. When he reports back, fix what he found, then tick it here.
+First-print checklist (ask him for the result of each):
+1. Labels are 48×30 mm (gap type) and the app's label size matches the roll.
+2. Print one test label from a template with text near all four edges: is anything cut off or shifted? Which way, how many mm?
+3. Density: text sharp, no faded or smudged areas? Note the density setting used.
+4. Gap detection: second label starts on the next label, not across the gap.
+5. Hebrew + numbers on paper read the right way (e.g. "4S 1300", dates).
+6. Half presets: `½ · 24×30` and `½ · 48×15` printed, cut and stuck on a real 4S/6S pack: do they fit the face?
+7. QR templates (WiFi, "if found"): scan with the phone from the printed label.
+8. Numbered series: several labels in one job get different numbers.
+Likely follow-up: X/Y print offset setting if 2 shows a shift (first item of "Ideas").
+Rules still in force: push to main only after Eden saw screenshots from `tools/out` and said OK;
+no new libraries without asking; keep `localStorage` `b1labels` and `norm()` loading old designs.
+
 ## Ideas / next steps
 - Verify print alignment on the real B1; add an X/Y offset setting if needed.
 - More label sizes (30×15, 40×30…) via a size picker (change W/H + layouts).
